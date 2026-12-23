@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Живо́й ру́сский">
+  <meta name="theme-color" content="#ffffff">
+  <title>Живо́й ру́сский: B1 — Complete Interactive Self-Study Textbook</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Study Toolbar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button id="menu-toggle" class="icon-btn mobile-only" aria-label="Toggle navigation" title="Menu">☰</button>
+        <div class="brand" id="brand-home" role="button" tabindex="0">
+          <span class="brand-badge">B1</span>
+          <div class="brand-text">
+            <span class="brand-ru">Живо́й ру́сский</span>
+            <span class="brand-en">Living Russian · Units 1–12</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="topbar-controls">
+        <button id="stress-toggle" class="tool-pill active" title="Toggle Russian stress marks (Challenge Mode)">
+          <span class="pill-glyph">А́ / А</span>
+          <span class="pill-label">Stress: ON</span>
+        </button>
+        <div class="voice-picker-wrap" title="Choose Russian audio voice">
+          <span class="pill-glyph">🎙️</span>
+          <select id="voice-select" class="voice-select" aria-label="Russian voice">
+            <option value="__mp3__">Studio MP3 (Svetlana &amp; Dmitry)</option>
+          </select>
+        </div>
+        <button id="tts-speed-toggle" class="tool-pill" title="Toggle Russian audio playback speed">
+          <span class="pill-glyph">🔊</span>
+          <span class="pill-label">0.9×</span>
+        </button>
+        <button id="theme-toggle" class="tool-pill" title="Toggle dark/light theme">
+          <span class="pill-glyph">☾</span>
+          <span class="pill-label">Theme</span>
+        </button>
+        <button id="print-btn" class="tool-pill hide-sm" title="Print or Save as PDF">
+          <span class="pill-glyph">⎙</span>
+          <span class="pill-label">Print / PDF</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+      <!-- Left Sidebar Navigation -->
+      <aside id="sidebar" class="sidebar" aria-label="Course navigation">
+        <div class="sidebar-inner">
+          <div class="progress-widget" id="progress-widget">
+            <div class="progress-header">
+              <span>Course Progress</span>
+              <strong id="progress-pct">0%</strong>
+            </div>
+            <div class="progress-bar-track">
+              <div class="progress-bar-fill" id="progress-bar-fill" style="width: 0%"></div>
+            </div>
+            <div class="progress-meta" id="progress-meta">0 drills completed</div>
+          </div>
+
+          <nav id="sidebar-nav" class="sidebar-nav"></nav>
+
+          <div class="sidebar-footer">
+            <button id="reset-progress-btn" class="text-danger-btn">Reset saved progress</button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Textbook Content -->
+      <main id="main-content" class="main-content" tabindex="-1"></main>
+    </div>
+  </div>
+
+  <!-- Toast notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Modular Offline Data Files (works directly via file://, zero server needed!) -->
+  <script src="data/audio-manifest.js"></script>
+  <script src="data/course-meta.js"></script>
+  <script src="data/diagnostic.js"></script>
+  <script src="data/unit-01.js"></script>
+  <script src="data/unit-02.js"></script>
+  <script src="data/unit-03.js"></script>
+  <script src="data/unit-04.js"></script>
+  <script src="data/unit-05.js"></script>
+  <script src="data/unit-06.js"></script>
+  <script src="data/unit-07.js"></script>
+  <script src="data/unit-08.js"></script>
+  <script src="data/unit-09.js"></script>
+  <script src="data/unit-10.js"></script>
+  <script src="data/unit-11.js"></script>
+  <script src="data/unit-12.js"></script>
+  <script src="data/appendices.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
