@@ -67,6 +67,265 @@
     updateProgressWidget();
   }
 
+  // Progress Export / Import Engine (Compact JSON -> Gzip -> URL-safe Base64)
+  const SYNC_PREFIX_GZIP = "ZRB1-G:";
+  const SYNC_PREFIX_RAW = "ZRB1-1:";
+  const SYNC_PRIMITIVE_KEYS = [
+    "view", "showStress", "darkMode", "ttsRate", "voiceURI",
+    "showAllTranslations", "slangFilter", "vocabTab",
+    "glossaryTab", "glossaryUnit", "glossaryQuery"
+  ];
+  const SYNC_MAP_KEYS = [
+    "diagAnswers", "mockAnswers", "unitAnswers", "unitDrafts",
+    "translationRatings", "checklist", "flashcardMastered"
+  ];
+  const UNSAFE_KEYS = new Set(["__proto__", "constructor", "prototype"]);
+
+  function isPlainObject(v) {
+    return !!v && typeof v === "object" && !Array.isArray(v);
+  }
+
+  function buildCompactPayload(srcState) {
+    const payload = { _app: "zrb1", _v: 2 };
+    SYNC_PRIMITIVE_KEYS.forEach((k) => {
+      if (srcState[k] !== undefined && srcState[k] !== defaultState[k]) {
+        payload[k] = srcState[k];
+      }
+    });
+    SYNC_MAP_KEYS.forEach((k) => {
+      const m = srcState[k];
+      if (!isPlainObject(m)) return;
+      const clean = {};
+      let count = 0;
+      Object.keys(m).forEach((mk) => {
+        if (UNSAFE_KEYS.has(mk)) return;
+        const val = m[mk];
+        if (val === undefined || val === null) return;
+        if ((k === "checklist" || k === "flashcardMastered") && !val) return;
+        if (k === "unitDrafts" && typeof val === "string" && val.trim() === "") return;
+        clean[mk] = val;
+        count++;
+      });
+      if (count > 0) payload[k] = clean;
+    });
+    return payload;
+  }
+
+  function bytesToBase64Url(bytes) {
+    let bin = "";
+    const chunk = 0x8000;
+    for (let i = 0; i < bytes.length; i += chunk) {
+      bin += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+    }
+    return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
+  }
+
+  function base64UrlToBytes(str) {
+    const clean = str.replace(/\s+/g, "");
+    if (!clean || /[^A-Za-z0-9\-_=]/.test(clean)) {
+      throw new Error("Sync code contains invalid characters.");
+    }
+    const norm = clean.replace(/-/g, "+").replace(/_/g, "/");
+    const pad = norm.length % 4 ? "=".repeat(4 - (norm.length % 4)) : "";
+    const bin = atob(norm + pad);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return bytes;
+  }
+
+  async function gzipBytes(bytes) {
+    const cs = new CompressionStream("gzip");
+    const writer = cs.writable.getWriter();
+    writer.write(bytes);
+    writer.close();
+    const buf = await new Response(cs.readable).arrayBuffer();
+    return new Uint8Array(buf);
+  }
+
+  async function gunzipBytes(bytes) {
+    const ds = new DecompressionStream("gzip");
+    const writer = ds.writable.getWriter();
+    writer.write(bytes);
+    writer.close();
+    const buf = await new Response(ds.readable).arrayBuffer();
+    return new Uint8Array(buf);
+  }
+
+  async function encodeProgressCode(srcState = state) {
+    const json = JSON.stringify(buildCompactPayload(srcState));
+    const rawBytes = new TextEncoder().encode(json);
+    if (typeof CompressionStream === "function" && typeof Response === "function") {
+      try {
+        const gzBytes = await gzipBytes(rawBytes);
+        if (gzBytes.length < rawBytes.length) {
+          return SYNC_PREFIX_GZIP + bytesToBase64Url(gzBytes);
+        }
+      } catch {
+        // Fall through to raw UTF-8 encoding
+      }
+    }
+    return SYNC_PREFIX_RAW + bytesToBase64Url(rawBytes);
+  }
+
+  function sanitizeImportedState(rawObj) {
+    const source = isPlainObject(rawObj) && isPlainObject(rawObj.state) && rawObj.format === "zhivoy-russkiy-b1-backup"
+      ? rawObj.state
+      : rawObj;
+    if (!isPlainObject(source)) {
+      throw new Error("Backup data is not a valid object.");
+    }
+
+    const recognized = source._app === "zrb1" ||
+      rawObj.format === "zhivoy-russkiy-b1-backup" ||
+      SYNC_MAP_KEYS.some((k) => k in source) ||
+      SYNC_PRIMITIVE_KEYS.some((k) => k in source);
+    if (!recognized) {
+      throw new Error("This doesn't look like a Живо́й ру́сский B1 backup.");
+    }
+
+    const out = { ...defaultState };
+    SYNC_PRIMITIVE_KEYS.forEach((k) => {
+      if (source[k] === undefined) return;
+      if (typeof source[k] === typeof defaultState[k]) {
+        if (k === "ttsRate" && !(source[k] > 0.4 && source[k] <= 2.0)) return;
+        out[k] = source[k];
+      }
+    });
+    SYNC_MAP_KEYS.forEach((k) => {
+      const m = source[k];
+      if (!isPlainObject(m)) {
+        out[k] = {};
+        return;
+      }
+      const clean = {};
+      Object.keys(m).forEach((mk) => {
+        if (UNSAFE_KEYS.has(mk)) return;
+        const val = m[mk];
+        if (k === "diagAnswers" || k === "mockAnswers") {
+          if (typeof val === "number" && Number.isInteger(val) && val >= 0) clean[mk] = val;
+        } else if (k === "unitAnswers") {
+          if (typeof val === "number" && Number.isInteger(val) && val >= 0) clean[mk] = val;
+          else if (isPlainObject(val) && typeof val.correct === "boolean") clean[mk] = { correct: val.correct };
+        } else if (k === "unitDrafts" || k === "translationRatings") {
+          if (typeof val === "string") clean[mk] = val;
+        } else if (k === "checklist" || k === "flashcardMastered") {
+          if (typeof val === "boolean") clean[mk] = val;
+        }
+      });
+      out[k] = clean;
+    });
+    return out;
+  }
+
+  async function decodeProgressInput(rawText) {
+    const trimmed = String(rawText || "").trim();
+    if (!trimmed) throw new Error("Paste a sync code or upload a backup file first.");
+
+    let jsonStr;
+    if (trimmed.startsWith(SYNC_PREFIX_GZIP)) {
+      if (typeof DecompressionStream !== "function" || typeof Response !== "function") {
+        throw new Error("This browser can't decompress gzip sync codes. Use a .json backup file instead.");
+      }
+      const gzBytes = base64UrlToBytes(trimmed.slice(SYNC_PREFIX_GZIP.length));
+      const rawBytes = await gunzipBytes(gzBytes);
+      jsonStr = new TextDecoder().decode(rawBytes);
+    } else if (trimmed.startsWith(SYNC_PREFIX_RAW)) {
+      const rawBytes = base64UrlToBytes(trimmed.slice(SYNC_PREFIX_RAW.length));
+      jsonStr = new TextDecoder().decode(rawBytes);
+    } else if (trimmed.startsWith("{")) {
+      jsonStr = trimmed;
+    } else {
+      throw new Error("Unrecognized backup format. Codes start with ZRB1-G: or ZRB1-1: (or JSON).");
+    }
+
+    let parsed;
+    try {
+      parsed = JSON.parse(jsonStr);
+    } catch {
+      throw new Error("Backup data appears truncated or corrupted.");
+    }
+    return sanitizeImportedState(parsed);
+  }
+
+  function mergeStates(localState, incomingState) {
+    const merged = { ...localState };
+    merged.diagAnswers = { ...localState.diagAnswers, ...incomingState.diagAnswers };
+    merged.mockAnswers = { ...localState.mockAnswers, ...incomingState.mockAnswers };
+
+    const mergedUnitAns = { ...localState.unitAnswers };
+    Object.keys(incomingState.unitAnswers).forEach((k) => {
+      const loc = mergedUnitAns[k];
+      const inc = incomingState.unitAnswers[k];
+      if (isPlainObject(loc) && loc.correct && isPlainObject(inc) && !inc.correct) {
+        return; // Keep already-correct fill-in-the-blank
+      }
+      mergedUnitAns[k] = inc;
+    });
+    merged.unitAnswers = mergedUnitAns;
+
+    const mergedDrafts = { ...localState.unitDrafts };
+    Object.keys(incomingState.unitDrafts).forEach((k) => {
+      if (incomingState.unitDrafts[k].trim() !== "") mergedDrafts[k] = incomingState.unitDrafts[k];
+    });
+    merged.unitDrafts = mergedDrafts;
+
+    merged.translationRatings = { ...localState.translationRatings, ...incomingState.translationRatings };
+
+    const mergedCheck = { ...localState.checklist };
+    Object.keys(incomingState.checklist).forEach((k) => {
+      mergedCheck[k] = Boolean(mergedCheck[k] || incomingState.checklist[k]);
+    });
+    merged.checklist = mergedCheck;
+
+    const mergedCards = { ...localState.flashcardMastered };
+    Object.keys(incomingState.flashcardMastered).forEach((k) => {
+      mergedCards[k] = Boolean(mergedCards[k] || incomingState.flashcardMastered[k]);
+    });
+    merged.flashcardMastered = mergedCards;
+
+    return merged;
+  }
+
+  function summarizeProgress(st = state) {
+    let drillsDone = 0;
+    let drillsTotal = 0;
+    DATA.units.forEach((u) => {
+      drillsTotal +=
+        u.drills.fillBlanks.items.length +
+        u.drills.grammarMc.items.length +
+        u.drills.registerRadar.items.length +
+        u.drills.translations.items.length;
+      u.drills.fillBlanks.items.forEach((it) => { if (st.unitAnswers[it.id]?.correct) drillsDone++; });
+      u.drills.grammarMc.items.forEach((it) => { if (st.unitAnswers[it.id] !== undefined) drillsDone++; });
+      u.drills.registerRadar.items.forEach((it) => { if (st.unitAnswers[it.id] !== undefined) drillsDone++; });
+      u.drills.translations.items.forEach((it) => { if (st.translationRatings[it.id]) drillsDone++; });
+    });
+    const mastered = Object.values(st.flashcardMastered || {}).filter(Boolean).length;
+    const drafts = Object.values(st.unitDrafts || {}).filter((v) => typeof v === "string" && v.trim()).length;
+    const exams = Object.keys(st.diagAnswers || {}).length + Object.keys(st.mockAnswers || {}).length;
+    return { drillsDone, drillsTotal, mastered, drafts, exams };
+  }
+
+  function copyTextRobust(text, fallbackTextarea) {
+    if (typeof navigator !== "undefined" && navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+      return navigator.clipboard.writeText(text).then(() => true).catch(() => copyViaExecCommand(text, fallbackTextarea));
+    }
+    return Promise.resolve(copyViaExecCommand(text, fallbackTextarea));
+  }
+
+  function copyViaExecCommand(text, textarea) {
+    if (!textarea) return false;
+    try {
+      textarea.value = text;
+      textarea.focus();
+      textarea.select();
+      if (typeof textarea.setSelectionRange === "function") textarea.setSelectionRange(0, text.length);
+      return Boolean(document.execCommand && document.execCommand("copy"));
+    } catch {
+      return false;
+    }
+  }
+
   function stripStress(str) {
     return String(str || "").replace(/([а-яА-Я])\u0301/g, "$1");
   }
@@ -1860,8 +2119,151 @@
   });
   const backdropEl = document.getElementById("sidebar-backdrop");
   if (backdropEl) backdropEl.addEventListener("click", () => setSidebarOpen(false));
+
+  // Backup / Transfer Progress Modal
+  const syncModal = document.getElementById("sync-modal");
+  const syncSummaryEl = document.getElementById("sync-local-summary");
+  const syncExportWrap = document.getElementById("sync-export-wrap");
+  const syncExportOut = document.getElementById("sync-export-output");
+  const syncImportIn = document.getElementById("sync-import-input");
+  const syncStatusEl = document.getElementById("sync-status");
+  const syncFileInput = document.getElementById("sync-file-input");
+
+  function setSyncStatus(msg, kind = "") {
+    if (!syncStatusEl) return;
+    syncStatusEl.textContent = msg;
+    syncStatusEl.className = kind ? `sync-status ${kind}` : "sync-status";
+  }
+
+  function setSyncModalOpen(isOpen) {
+    if (!syncModal) return;
+    if (isOpen) {
+      setSidebarOpen(false);
+      const s = summarizeProgress(state);
+      if (syncSummaryEl) {
+        syncSummaryEl.textContent = `Saved on this device: ${s.drillsDone}/${s.drillsTotal} drills · ${s.mastered} mastered cards · ${s.drafts} drafts${s.exams ? ` · ${s.exams} exam Qs` : ""}`;
+      }
+      if (syncExportWrap) syncExportWrap.hidden = true;
+      setSyncStatus("");
+      syncModal.hidden = false;
+      document.body.classList.add("drawer-open");
+    } else {
+      syncModal.hidden = true;
+      document.body.classList.remove("drawer-open");
+    }
+  }
+
+  const syncOpenBtn = document.getElementById("sync-progress-btn");
+  if (syncOpenBtn) syncOpenBtn.addEventListener("click", () => setSyncModalOpen(true));
+  const syncCloseBtn = document.getElementById("sync-modal-close");
+  if (syncCloseBtn) syncCloseBtn.addEventListener("click", () => setSyncModalOpen(false));
+  if (syncExportOut) {
+    syncExportOut.addEventListener("click", () => {
+      syncExportOut.focus();
+      if (typeof syncExportOut.select === "function") syncExportOut.select();
+    });
+  }
+  if (syncModal) {
+    syncModal.addEventListener("click", (e) => {
+      if (e.target === syncModal) setSyncModalOpen(false);
+    });
+  }
+
+  const syncCopyBtn = document.getElementById("sync-copy-btn");
+  if (syncCopyBtn) {
+    syncCopyBtn.addEventListener("click", async () => {
+      try {
+        const code = await encodeProgressCode(state);
+        if (syncExportWrap) syncExportWrap.hidden = false;
+        if (syncExportOut) syncExportOut.value = code;
+        const copied = await copyTextRobust(code, syncExportOut);
+        showToast(copied ? `Sync code copied (${code.length} chars)!` : "Sync code generated — copy it from the box below.");
+      } catch (err) {
+        setSyncStatus(err.message || "Could not generate sync code.", "is-err");
+      }
+    });
+  }
+
+  const syncDownloadBtn = document.getElementById("sync-download-btn");
+  if (syncDownloadBtn) {
+    syncDownloadBtn.addEventListener("click", () => {
+      const backupObj = {
+        format: "zhivoy-russkiy-b1-backup",
+        version: 2,
+        exportedAt: new Date().toISOString(),
+        state: buildCompactPayload(state)
+      };
+      const blob = new Blob([JSON.stringify(backupObj, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `zhivoy-russkiy-b1-progress-${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast("Backup .json file downloaded!");
+    });
+  }
+
+  async function applyImportedText(rawText) {
+    try {
+      const imported = await decodeProgressInput(rawText);
+      const modeInput = document.querySelector('input[name="sync-mode"]:checked');
+      const mode = modeInput ? modeInput.value : "merge";
+
+      if (mode === "replace") {
+        const cur = summarizeProgress(state);
+        const hasLocal = cur.drillsDone > 0 || cur.mastered > 0 || cur.drafts > 0 || cur.exams > 0;
+        if (hasLocal && !confirm("Replace all progress on this device with the imported backup?")) {
+          return;
+        }
+        state = { ...defaultState, ...imported };
+      } else {
+        state = mergeStates(state, imported);
+      }
+
+      saveState();
+      populateVoiceSelector();
+      renderAll();
+      const s = summarizeProgress(state);
+      if (syncSummaryEl) {
+        syncSummaryEl.textContent = `Saved on this device: ${s.drillsDone}/${s.drillsTotal} drills · ${s.mastered} mastered cards · ${s.drafts} drafts${s.exams ? ` · ${s.exams} exam Qs` : ""}`;
+      }
+      if (syncImportIn) syncImportIn.value = "";
+      setSyncStatus(`Progress ${mode === "replace" ? "restored" : "merged"}! (${s.drillsDone}/${s.drillsTotal} drills · ${s.mastered} cards)`, "is-ok");
+      showToast(mode === "replace" ? "Progress restored!" : "Progress merged!");
+    } catch (err) {
+      setSyncStatus(err.message || "Invalid backup code.", "is-err");
+    }
+  }
+
+  const syncApplyBtn = document.getElementById("sync-apply-btn");
+  if (syncApplyBtn) {
+    syncApplyBtn.addEventListener("click", () => applyImportedText(syncImportIn ? syncImportIn.value : ""));
+  }
+
+  const syncUploadBtn = document.getElementById("sync-upload-btn");
+  if (syncUploadBtn && syncFileInput) {
+    syncUploadBtn.addEventListener("click", () => syncFileInput.click());
+    syncFileInput.addEventListener("change", () => {
+      const file = syncFileInput.files && syncFileInput.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        applyImportedText(String(reader.result || ""));
+        syncFileInput.value = "";
+      };
+      reader.onerror = () => setSyncStatus("Could not read the selected file.", "is-err");
+      reader.readAsText(file);
+    });
+  }
+
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") setSidebarOpen(false);
+    if (e.key === "Escape") {
+      setSidebarOpen(false);
+      setSyncModalOpen(false);
+    }
   });
 
   document.getElementById("reset-progress-btn").addEventListener("click", () => {

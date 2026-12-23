@@ -70,6 +70,7 @@
           <nav id="sidebar-nav" class="sidebar-nav"></nav>
 
           <div class="sidebar-footer">
+            <button id="sync-progress-btn" class="sync-trigger-btn">⇄ Backup / Transfer Progress</button>
             <button id="reset-progress-btn" class="text-danger-btn">Reset saved progress</button>
           </div>
         </div>
@@ -77,6 +78,55 @@
 
       <!-- Main Textbook Content -->
       <main id="main-content" class="main-content" tabindex="-1"></main>
+    </div>
+  </div>
+
+  <!-- Backup / Transfer Progress Modal -->
+  <div id="sync-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="sync-modal-title" hidden>
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h2 id="sync-modal-title" class="modal-title">Backup &amp; Transfer Progress</h2>
+          <p class="modal-sub">Move your drills, drafts, and flashcards between PC and iPhone — offline, no account needed.</p>
+        </div>
+        <button id="sync-modal-close" class="icon-btn" aria-label="Close backup dialog" title="Close">✕</button>
+      </div>
+
+      <div class="sync-section">
+        <div class="sync-section-title">1. Export from this device</div>
+        <div id="sync-local-summary" class="sync-summary"></div>
+        <div class="sync-btn-row">
+          <button id="sync-copy-btn" class="btn btn-primary btn-sm">📋 Copy Sync Code</button>
+          <button id="sync-download-btn" class="btn btn-secondary btn-sm">💾 Download .json</button>
+        </div>
+        <div id="sync-export-wrap" class="sync-code-wrap" hidden>
+          <label for="sync-export-output" class="sync-code-label">Generated code (paste this on your other device):</label>
+          <textarea id="sync-export-output" class="sync-textarea sync-code-out" rows="2" readonly></textarea>
+        </div>
+      </div>
+
+      <div class="sync-section">
+        <div class="sync-section-title">2. Import onto this device</div>
+        <textarea id="sync-import-input" class="sync-textarea" rows="3" placeholder="Paste your ZRB1-... sync code (or JSON backup) here..." spellcheck="false" autocomplete="off"></textarea>
+
+        <div class="sync-mode-row" role="radiogroup" aria-label="Import mode">
+          <label class="sync-mode-opt">
+            <input type="radio" name="sync-mode" value="merge" checked>
+            <span><strong>Merge</strong> (keep progress from both devices)</span>
+          </label>
+          <label class="sync-mode-opt">
+            <input type="radio" name="sync-mode" value="replace">
+            <span><strong>Replace</strong> (overwrite this device)</span>
+          </label>
+        </div>
+
+        <div class="sync-btn-row">
+          <button id="sync-apply-btn" class="btn btn-primary btn-sm">✅ Import Code</button>
+          <button id="sync-upload-btn" class="btn btn-secondary btn-sm">📂 Upload .json File</button>
+          <input id="sync-file-input" type="file" accept=".json,.txt,application/json,text/plain" hidden>
+        </div>
+        <div id="sync-status" class="sync-status" aria-live="polite"></div>
+      </div>
     </div>
   </div>
 
