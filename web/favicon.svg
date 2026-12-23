@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#c94636"/>
+      <stop offset="100%" stop-color="#9e2d20"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#bg)"/>
+  <rect x="4.5" y="4.5" width="55" height="55" rx="11.5" fill="none" stroke="#f8f5ef" stroke-opacity="0.22" stroke-width="1.5"/>
+  <!-- Crisp vector acute stress mark -->
+  <polygon points="36.5,8.5 42.5,11 33.5,20 30,18.2" fill="#fdf8ef"/>
+  <!-- Bold serif Cyrillic А -->
+  <text x="32" y="51" text-anchor="middle" font-family="Cambria, Georgia, 'Times New Roman', serif" font-weight="700" font-size="39" fill="#fdf8ef">А</text>
+</svg>
