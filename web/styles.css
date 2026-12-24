@@ -93,6 +93,7 @@ body.dark {
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 body {
@@ -442,6 +443,7 @@ h1, .serif {
 
 /* Main Content */
 .main-content {
+  min-width: 0;
   padding: 32px 36px 80px;
   max-width: 960px;
   width: 100%;
@@ -795,6 +797,7 @@ h1, .serif {
 
 /* Tables */
 .table-wrap {
+  max-width: 100%;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
   margin: 14px 0;
@@ -1605,7 +1608,11 @@ details.reveal-box summary {
 /* Responsive */
 @media (max-width: 920px) {
   .mobile-only { display: inline-flex; align-items: center; justify-content: center; }
-  .workspace { grid-template-columns: 1fr; }
+  .workspace { grid-template-columns: minmax(0, 1fr); }
+  .section-card, .hero-card, .dialogue-line, .slang-card, .profile-card, .question-card {
+    min-width: 0;
+    overflow-wrap: break-word;
+  }
   .sidebar-backdrop {
     display: block;
     position: fixed;
@@ -1641,21 +1648,27 @@ details.reveal-box summary {
 }
 
 @media (max-width: 640px) {
+  body {
+    font-size: 16.5px;
+  }
   .topbar {
+    width: 100%;
+    max-width: 100%;
     height: auto;
     min-height: 56px;
-    padding: calc(8px + env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) 8px max(12px, env(safe-area-inset-left));
-    gap: 8px;
+    padding: calc(8px + env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) 8px max(10px, env(safe-area-inset-left));
+    gap: 6px;
   }
   .sidebar {
     top: calc(56px + env(safe-area-inset-top));
     height: calc(100dvh - 56px - env(safe-area-inset-top));
   }
-  .topbar-left { gap: 8px; }
+  .topbar-left { gap: 6px; flex-shrink: 0; }
+  .brand-badge { padding: 4px 7px; font-size: 12px; }
   .brand-text { display: none; }
-  .topbar-controls { gap: 6px; }
+  .topbar-controls { gap: 5px; min-width: 0; flex-shrink: 1; }
   .tool-pill {
-    padding: 7px 10px;
+    padding: 6px 9px;
     min-height: 38px;
     font-size: 13px;
   }
@@ -1667,11 +1680,12 @@ details.reveal-box summary {
     display: none;
   }
   .voice-picker-wrap {
-    padding: 4px 8px;
+    padding: 4px 7px;
     min-height: 38px;
+    min-width: 0;
   }
   .voice-select {
-    max-width: 96px;
+    max-width: 76px;
     font-size: 16px;
   }
   .main-content {
@@ -1686,11 +1700,62 @@ details.reveal-box summary {
     margin-bottom: 16px;
     border-radius: 10px;
   }
-  .hero-title-ru { font-size: 25px; }
+  .hero-title-ru { font-size: 24px; }
   .hero-title-en { font-size: 15.5px; }
   .section-title { font-size: 21px; }
-  .dialogue-line { padding: 12px 13px; }
-  .dialogue-ru { font-size: 16px; }
+  .dialogue-line { padding: 13px 14px; }
+  .dialogue-ru { font-size: 17.5px; line-height: 1.6; }
+  .dialogue-en { font-size: 15px; }
+  .profile-text { font-size: 17px; line-height: 1.65; }
+  .q-prompt { font-size: 16px; }
+  .table-wrap table { font-size: 13.5px; }
+  .table-wrap th, .table-wrap td { padding: 8px 9px; }
+
+  /* Stack vocab, glossary, and spoken-vs-textbook tables into zero-horizontal-scroll cards */
+  .mobile-stack-table,
+  .mobile-stack-table tbody,
+  .mobile-stack-table tr,
+  .mobile-stack-table td {
+    display: block;
+    width: 100%;
+  }
+  .mobile-stack-table thead {
+    display: none;
+  }
+  .mobile-stack-table tr {
+    padding: 11px 12px;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+  }
+  .mobile-stack-table tr:last-child {
+    border-bottom: none;
+  }
+  .mobile-stack-table td {
+    border: none;
+    padding: 3px 0;
+    font-size: 15px;
+    line-height: 1.45;
+  }
+  .mobile-stack-table td[data-label]::before {
+    content: attr(data-label) ": ";
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--ink-muted);
+  }
+  .mobile-stack-table td[data-label="Russian"],
+  .mobile-stack-table td[data-label="Spoken"] {
+    font-size: 17px;
+    padding-bottom: 4px;
+  }
+  .mobile-stack-table td[data-label="Russian"]::before,
+  .mobile-stack-table td[data-label="Audio"]::before {
+    content: none;
+  }
+  .mobile-stack-table td[data-label="Audio"] {
+    padding-top: 6px;
+  }
   .blank-input {
     min-width: 0;
     width: 100%;

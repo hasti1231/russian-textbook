@@ -1070,11 +1070,15 @@
 
         <h3 style="margin-top:24px; margin-bottom:8px;">Spoken vs. Textbook Breakdown</h3>
         <div class="table-wrap">
-          <table>
+          <table class="mobile-stack-table">
             <thead><tr><th>What they actually said</th><th>Stiff textbook version</th><th>Why spoken wins</th></tr></thead>
             <tbody>
               ${unit.dialogue.spokenVsTextbook.map((row) => `
-                <tr><td><strong>${row.spoken}</strong></td><td style="color:var(--ink-muted);">${row.textbook}</td><td>${row.why}</td></tr>
+                <tr>
+                  <td data-label="Spoken"><strong>${row.spoken}</strong></td>
+                  <td data-label="Textbook" style="color:var(--ink-muted);">${row.textbook}</td>
+                  <td data-label="Why">${row.why}</td>
+                </tr>
               `).join("")}
             </tbody>
           </table>
@@ -1462,17 +1466,17 @@
       box.innerHTML = unit.vocabGroups.map((grp) => `
         <h3 style="margin-top:18px; margin-bottom:8px;">${grp.title}</h3>
         <div class="table-wrap">
-          <table>
+          <table class="mobile-stack-table">
             <thead><tr><th>Russian</th><th>English</th><th>Collocation / Usage</th><th style="width:74px;">Audio</th></tr></thead>
             <tbody>
               ${grp.items.map((it) => {
                 const aid = `${apfx}_vocab_${String(idx++).padStart(2, "0")}`;
                 return `
                   <tr>
-                    <td><strong>${it.ru}</strong></td>
-                    <td>${it.en}</td>
-                    <td style="color:var(--ink-muted);">${it.extra}</td>
-                    <td><button class="speak-btn" data-speak="${escapeHtml(it.ru)}" data-audio-id="${aid}">🔊</button></td>
+                    <td data-label="Russian"><strong>${it.ru}</strong></td>
+                    <td data-label="English">${it.en}</td>
+                    <td data-label="Usage" style="color:var(--ink-muted);">${it.extra}</td>
+                    <td data-label="Audio"><button class="speak-btn" data-speak="${escapeHtml(it.ru)}" data-audio-id="${aid}">🔊</button></td>
                   </tr>
                 `;
               }).join("")}
@@ -1787,16 +1791,16 @@
         <input id="gl-search" class="search-bar" type="text" value="${escapeHtml(state.glossaryQuery)}" placeholder="Search Russian or English (e.g. душнила, aspect, metro, work)...">
 
         ${state.glossaryTab === "vocab"
-          ? `<div class="table-wrap"><table>
+          ? `<div class="table-wrap"><table class="mobile-stack-table">
               <thead><tr><th>Russian</th><th>English</th><th>Usage / Case</th><th>Unit</th><th style="width:68px;">Audio</th></tr></thead>
               <tbody>
                 ${filteredVocab.map((v) => `
                   <tr>
-                    <td><strong>${v.ru}</strong></td>
-                    <td>${v.en}</td>
-                    <td style="color:var(--ink-muted);">${v.extra}</td>
-                    <td><span class="nav-badge">U${v.unitNum}</span></td>
-                    <td><button class="speak-btn" data-speak="${escapeHtml(v.ru)}" data-audio-id="${v.audioId}">🔊</button></td>
+                    <td data-label="Russian"><strong>${v.ru}</strong></td>
+                    <td data-label="English">${v.en}</td>
+                    <td data-label="Usage" style="color:var(--ink-muted);">${v.extra}</td>
+                    <td data-label="Unit"><span class="nav-badge">U${v.unitNum}</span></td>
+                    <td data-label="Audio"><button class="speak-btn" data-speak="${escapeHtml(v.ru)}" data-audio-id="${v.audioId}">🔊</button></td>
                   </tr>
                 `).join("")}
               </tbody>
