@@ -513,8 +513,10 @@ h1, .serif {
 
 .toc-link {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 10px;
+  min-width: 0;
+  max-width: 100%;
   text-decoration: none;
   color: var(--ink);
   background: var(--surface-soft);
@@ -553,20 +555,22 @@ h1, .serif {
   display: flex;
   flex-direction: column;
   min-width: 0;
+  flex: 1;
 }
 
 .toc-ru {
   font-weight: 700;
   font-size: 14px;
   line-height: 1.25;
+  overflow-wrap: break-word;
 }
 
 .toc-en {
   font-size: 12.5px;
+  line-height: 1.35;
   color: var(--ink-muted);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  white-space: normal;
+  overflow-wrap: break-word;
 }
 
 /* Buttons */
@@ -672,12 +676,15 @@ h1, .serif {
   padding: 0;
   margin: 0;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 9px;
 }
 
 .goal-list li {
   display: flex;
   gap: 10px;
+  min-width: 0;
+  overflow-wrap: break-word;
   align-items: flex-start;
   background: var(--surface-soft);
   padding: 10px 13px;
@@ -917,6 +924,8 @@ tr:last-child td {
 /* Flashcards */
 .tab-bar {
   display: inline-flex;
+  flex-wrap: wrap;
+  max-width: 100%;
   background: var(--surface-alt);
   padding: 4px;
   border-radius: 10px;
@@ -1154,6 +1163,7 @@ details.reveal-box summary {
 
 .checklist {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 8px;
   margin-top: 12px;
 }
@@ -1161,6 +1171,8 @@ details.reveal-box summary {
 .checklist label {
   display: flex;
   gap: 10px;
+  min-width: 0;
+  overflow-wrap: break-word;
   align-items: flex-start;
   cursor: pointer;
   background: var(--surface-soft);
@@ -1208,11 +1220,14 @@ details.reveal-box summary {
 
 .options-list {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 8px;
 }
 
 .option-btn {
   text-align: left;
+  min-width: 0;
+  overflow-wrap: break-word;
   border: 1px solid var(--border);
   background: var(--surface);
   color: var(--ink);
@@ -1369,10 +1384,13 @@ details.reveal-box summary {
   padding: 14px 16px;
   background: var(--surface-soft);
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
   gap: 12px;
   margin-bottom: 10px;
+  min-width: 0;
+  overflow-wrap: break-word;
 }
 
 .roadmap-card.is-ready {
@@ -1642,7 +1660,7 @@ details.reveal-box summary {
   }
   .sidebar.open { transform: translateX(0); }
   .main-content { padding: 20px max(16px, env(safe-area-inset-right)) max(64px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); }
-  .slang-grid, .grid-2, .grid-3, .cat-bars, .unit-toc-grid { grid-template-columns: 1fr; }
+  .slang-grid, .grid-2, .grid-3, .cat-bars, .unit-toc-grid { grid-template-columns: minmax(0, 1fr); }
   .hide-sm { display: none; }
   .voice-select { max-width: 130px; font-size: 16px; }
 }
@@ -1685,8 +1703,9 @@ details.reveal-box summary {
     min-width: 0;
   }
   .voice-select {
-    max-width: 76px;
+    max-width: 94px;
     font-size: 16px;
+    text-overflow: ellipsis;
   }
   .main-content {
     padding: 14px max(12px, env(safe-area-inset-right)) max(72px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
