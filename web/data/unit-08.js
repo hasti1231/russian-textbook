@@ -158,40 +158,40 @@ window.TEXTBOOK_DATA.units.push({
     {
       title: "Learning & Education (Учёба и образова́ние)",
       items: [
-        { ru: "на́вык", en: "skill, practical ability", extra: "прокача́ть но́вый на́вык; мя́гкие на́выки (soft skills)" },
-        { ru: "о́пыт", en: "experience", extra: "о́пыт рабо́ты; жи́зненный о́пыт (always singular!)" },
-        { ru: "ку́рсы", en: "training course / classes", extra: "Always plural! записа́ться на ку́рсы по + Dative" },
-        { ru: "дипло́м", en: "degree, diploma, or senior thesis", extra: "получи́ть дипло́м; защища́ть дипло́м (defend a thesis)" },
-        { ru: "се́ссия", en: "university exam period", extra: "сдава́ть се́ссию; гото́виться к се́ссии" },
-        { ru: "преподава́тель", en: "university instructor, lecturer, tutor", extra: "стро́гий / о́пытный преподава́тель (casual: препо́д)" },
-        { ru: "стипе́ндия", en: "scholarship, stipend, grant", extra: "пода́ть на стипе́ндию; получа́ть стипе́ндию" },
-        { ru: "саморазви́тие", en: "self-development, personal growth", extra: "уделя́ть вре́мя саморазви́тию (+ Dative)" }
+        { ru: "на́вык", grammar: "noun (m., velar -к) · Gen. на́выка, pl. на́выки", en: "skill, practical ability", extra: "прокача́ть но́вый на́вык; мя́гкие на́выки (soft skills)" },
+        { ru: "о́пыт", grammar: "noun (m., hard) · uncount. sg. for 'experience' (pl. о́пыты = experiments)", en: "experience", extra: "о́пыт рабо́ты; жи́зненный о́пыт (always singular!)" },
+        { ru: "ку́рсы", grammar: "noun (pl. only for classes) · Gen. pl. ку́рсов, на ку́рсах", en: "training course / classes", extra: "Always plural! записа́ться на ку́рсы по + Dative" },
+        { ru: "дипло́м", grammar: "noun (m., hard) · Gen. дипло́ма, pl. дипло́мы", en: "degree, diploma, or senior thesis", extra: "получи́ть дипло́м; защища́ть дипло́м (defend a thesis)" },
+        { ru: "се́ссия", grammar: "noun (f., -ия decl.) · Dat./Prep. се́ссии (-ии!), Gen. pl. се́ссий", en: "university exam period", extra: "сдава́ть се́ссию; гото́виться к се́ссии" },
+        { ru: "преподава́тель", grammar: "noun (m., anim., soft -ь) · Gen. преподава́теля, pl. преподава́тели", en: "university instructor, lecturer, tutor", extra: "стро́гий / о́пытный преподава́тель (casual: препо́д)" },
+        { ru: "стипе́ндия", grammar: "noun (f., -ия decl.) · Dat./Prep. стипе́ндии (-ии!), Gen. pl. стипе́ндий", en: "scholarship, stipend, grant", extra: "пода́ть на стипе́ндию; получа́ть стипе́ндию" },
+        { ru: "саморазви́тие", grammar: "noun (n., -ие decl., sg. only) · Prep. о саморазви́тии (-ии!)", en: "self-development, personal growth", extra: "уделя́ть вре́мя саморазви́тию (+ Dative)" }
       ]
     },
     {
       title: "Goals, Studying & Effort Verbs (Aspect Pairs)",
       items: [
-        { ru: "поступа́ть / поступи́ть", en: "to apply to / enroll in / get accepted", extra: "в + Acc. (университе́т, магистрату́ру) / на + Acc. (ку́рсы)" },
-        { ru: "сдава́ть / сдать", en: "to take / pass (an exam, test)", extra: "НСВ «сдава́ть» = take; СВ «сдать» = pass! (Past fem.: сдала́)" },
-        { ru: "добива́ться / доби́ться", en: "to strive for / achieve (a goal, result)", extra: "+ Genitive! доби́ться це́ли / успе́ха / результа́та" },
-        { ru: "ста́вить / поста́вить цель", en: "to set a goal", extra: "поста́вить себе́ реа́льную цель" },
-        { ru: "осва́ивать / осво́ить", en: "to master / pick up (a skill, tool)", extra: "+ Accusative: осво́ить но́вую профе́ссию / програ́мму" },
-        { ru: "ошиба́ться / ошиби́ться", en: "to make a mistake / be wrong", extra: "не боя́ться ошиба́ться; past СВ: оши́бся, оши́блась, оши́блись" },
-        { ru: "подава́ть / пода́ть докуме́нты", en: "to submit an application / apply", extra: "в вуз / на стипе́ндию (past СВ: по́дал, подала́, по́дали)" },
-        { ru: "сосредото́чиваться / сосредото́читься", en: "to focus / concentrate", extra: "на + Prepositional: сосредото́читься на гла́вном" }
+        { ru: "поступа́ть / поступи́ть", grammar: "verb (impf. I / pf. II) · pf. поступлю́, посту́пишь (п→пл, mobile stress)", en: "to apply to / enroll in / get accepted", extra: "в + Acc. (университе́т, магистрату́ру) / на + Acc. (ку́рсы)" },
+        { ru: "сдава́ть / сдать", grammar: "verb (impf. I / pf. irreg.) · сдаю́ (-ва- drops) / сдам, сдашь, сдаду́т; past сдал, сдала́", en: "to take / pass (an exam, test)", extra: "НСВ «сдава́ть» = take; СВ «сдать» = pass! (Past fem.: сдала́)" },
+        { ru: "добива́ться / доби́ться", grammar: "verb (impf./pf., I, refl.) · pf. добью́сь, добьёшься · + Gen.", en: "to strive for / achieve (a goal, result)", extra: "+ Genitive! доби́ться це́ли / успе́ха / результа́та" },
+        { ru: "ста́вить / поста́вить цель", grammar: "verb phrase (impf./pf., II) · ста́влю, ста́вишь (в→вл) · цель (f., 3rd decl. -ь)", en: "to set a goal", extra: "поста́вить себе́ реа́льную цель" },
+        { ru: "осва́ивать / осво́ить", grammar: "verb (impf. I / pf. II) · pf. осво́ю, осво́ишь · + Acc.", en: "to master / pick up (a skill, tool)", extra: "+ Accusative: осво́ить но́вую профе́ссию / програ́мму" },
+        { ru: "ошиба́ться / ошиби́ться", grammar: "verb (impf./pf., I, refl.) · pf. ошибу́сь, ошибёшься; past оши́бся, оши́блась", en: "to make a mistake / be wrong", extra: "не боя́ться ошиба́ться; past СВ: оши́бся, оши́блась, оши́блись" },
+        { ru: "подава́ть / пода́ть докуме́нты", grammar: "verb phrase (impf. I / pf. irreg.) · подаю́ / пода́м, пода́шь; past по́дал, подала́", en: "to submit an application / apply", extra: "в вуз / на стипе́ндию (past СВ: по́дал, подала́, по́дали)" },
+        { ru: "сосредото́чиваться / сосредото́читься", grammar: "verb (impf. I / pf. II, refl.) · pf. сосредото́чусь, -ишься · на + Prep.", en: "to focus / concentrate", extra: "на + Prepositional: сосредото́читься на гла́вном" }
       ]
     },
     {
       title: "Cause, Purpose & Result Connectors",
       items: [
-        { ru: "что́бы", en: "in order to / so that", extra: "Same subject → + Infinitive; different subjects → + Past Tense!" },
-        { ru: "потому́ что", en: "because (everyday cause)", extra: "Normally sits in the second clause (after a comma)" },
-        { ru: "так как", en: "since / because (logical)", extra: "CAN start a sentence! «Так как вре́мени ма́ло, начнём сейча́с.»" },
-        { ru: "поэ́тому", en: "therefore / so / that's why", extra: "Introduces the RESULT/CONSEQUENCE (never the cause!)" },
-        { ru: "из-за (+ Gen.)", en: "because of (NEGATIVE cause)", extra: "из-за про́бок, из-за уста́лости, из-за оши́бки" },
-        { ru: "благодаря́ (+ Dat.)", en: "thanks to (POSITIVE cause)", extra: "благодаря́ преподава́телю, благодаря́ пра́ктике, благодаря́ тебе́" },
-        { ru: "ра́ди (+ Gen.)", en: "for the sake of", extra: "ра́ди мечты́, ра́ди но́вой карье́ры, ра́ди тебя́" },
-        { ru: "в результа́те (чего́)", en: "as a result (of)", extra: "В результа́те он блестя́ще сдал экза́мен." }
+        { ru: "что́бы", grammar: "conj. (invar.) · + Inf. (same subject) OR + Past tense (different subjects)", en: "in order to / so that", extra: "Same subject → + Infinitive; different subjects → + Past Tense!" },
+        { ru: "потому́ что", grammar: "conj. (invar.) · comma before потому́ (not before что, unless emphatic)", en: "because (everyday cause)", extra: "Normally sits in the second clause (after a comma)" },
+        { ru: "так как", grammar: "conj. (invar.) · can open a sentence; slightly more formal than потому́ что", en: "since / because (logical)", extra: "CAN start a sentence! «Так как вре́мени ма́ло, начнём сейча́с.»" },
+        { ru: "поэ́тому", grammar: "adv. / conj. (invar.) · introduces consequence (not cause)", en: "therefore / so / that's why", extra: "Introduces the RESULT/CONSEQUENCE (never the cause!)" },
+        { ru: "из-за (+ Gen.)", grammar: "prep. (invar., hyphenated) · governs Genitive (negative cause)", en: "because of (NEGATIVE cause)", extra: "из-за про́бок, из-за уста́лости, из-за оши́бки" },
+        { ru: "благодаря́ (+ Dat.)", grammar: "prep. (invar.) · governs Dative (positive cause)", en: "thanks to (POSITIVE cause)", extra: "благодаря́ преподава́телю, благодаря́ пра́ктике, благодаря́ тебе́" },
+        { ru: "ра́ди (+ Gen.)", grammar: "prep. (invar.) · governs Genitive (purpose/sake)", en: "for the sake of", extra: "ра́ди мечты́, ра́ди но́вой карье́ры, ра́ди тебя́" },
+        { ru: "в результа́те (чего́)", grammar: "prep. / adv. phrase · результа́т (m., Prep. в результа́те) + Gen.", en: "as a result (of)", extra: "В результа́те он блестя́ще сдал экза́мен." }
       ]
     }
   ],

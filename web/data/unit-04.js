@@ -158,41 +158,41 @@ window.TEXTBOOK_DATA.units.push({
     {
       title: "Prefixed Motion Verbs I (On Foot & By Transport)",
       items: [
-        { ru: "пойти́ / пое́хать", en: "to set off / head out (СВ only)", extra: "Я пошёл! / Пое́хали! (No НСВ twin)" },
-        { ru: "прийти́ / приходи́ть", en: "to arrive / come (on foot)", extra: "пришёл, пришла́; future: приду́" },
-        { ru: "прие́хать / приезжа́ть", en: "to arrive / come (by transport)", extra: "Watch stem change: -е́хать / -езжа́ть!" },
-        { ru: "уйти́ / уходи́ть", en: "to leave / depart (on foot)", extra: "уйти́ из о́фиса / с рабо́ты / от дру́га" },
-        { ru: "уе́хать / уезжа́ть", en: "to leave / depart (by transport)", extra: "Он уе́хал в друго́й го́род." },
-        { ru: "войти́ / входи́ть", en: "to enter / go inside", extra: "в + Acc. (войти́ в ваго́н / в кафе́)" },
-        { ru: "вы́йти / выходи́ть", en: "to exit / go out / get off transit", extra: "вы́йти из метро́ / на сле́дующей остано́вке" },
-        { ru: "зайти́ / заходи́ть", en: "to drop by / pop in (on foot)", extra: "зайти́ в пека́рню / к ма́ме по пути́" },
-        { ru: "зае́хать / заезжа́ть", en: "to swing by / stop by (by vehicle)", extra: "Зае́ду к тебе́ по́сле рабо́ты." }
+        { ru: "пойти́ / пое́хать", grammar: "verbs (pf. only, I) · пойду́ (past пошёл, пошла́) / пое́ду (imper. поезжа́й!)", en: "to set off / head out (СВ only)", extra: "Я пошёл! / Пое́хали! (No НСВ twin)" },
+        { ru: "прийти́ / приходи́ть", grammar: "verb (pf. I / impf. II) · pf. приду́, придёшь (past пришёл, пришла́); impf. прихожу́ (д→ж)", en: "to arrive / come (on foot)", extra: "пришёл, пришла́; future: приду́" },
+        { ru: "прие́хать / приезжа́ть", grammar: "verb (pf. I / impf. I) · pf. прие́ду, прие́дешь; impf. приезжа́ю", en: "to arrive / come (by transport)", extra: "Watch stem change: -е́хать / -езжа́ть!" },
+        { ru: "уйти́ / уходи́ть", grammar: "verb (pf. I / impf. II) · pf. уйду́ (past ушёл, ушла́); impf. ухожу́, ухо́дишь", en: "to leave / depart (on foot)", extra: "уйти́ из о́фиса / с рабо́ты / от дру́га" },
+        { ru: "уе́хать / уезжа́ть", grammar: "verb (pf. I / impf. I) · pf. уе́ду, уе́дешь; impf. уезжа́ю", en: "to leave / depart (by transport)", extra: "Он уе́хал в друго́й го́род." },
+        { ru: "войти́ / входи́ть", grammar: "verb (pf. I / impf. II) · pf. войду́ (past вошёл, вошла́); impf. вхожу́, вхо́дишь", en: "to enter / go inside", extra: "в + Acc. (войти́ в ваго́н / в кафе́)" },
+        { ru: "вы́йти / выходи́ть", grammar: "verb (pf. I / impf. II) · pf. вы́йду (stress fixed on вы́-; past вы́шел, вы́шла); impf. выхожу́", en: "to exit / go out / get off transit", extra: "вы́йти из метро́ / на сле́дующей остано́вке" },
+        { ru: "зайти́ / заходи́ть", grammar: "verb (pf. I / impf. II) · pf. зайду́ (past зашёл, зашла́); impf. захожу́, захо́дишь", en: "to drop by / pop in (on foot)", extra: "зайти́ в пека́рню / к ма́ме по пути́" },
+        { ru: "зае́хать / заезжа́ть", grammar: "verb (pf. I / impf. I) · pf. зае́ду, зае́дешь; impf. заезжа́ю", en: "to swing by / stop by (by vehicle)", extra: "Зае́ду к тебе́ по́сле рабо́ты." }
       ]
     },
     {
       title: "City & Transit Vocabulary",
       items: [
-        { ru: "переса́дка", en: "transfer / connection", extra: "е́хать с переса́дкой / без переса́док" },
-        { ru: "ве́тка (метро́)", en: "metro line (spoken)", extra: "кра́сная / си́няя / кольцева́я ве́тка" },
-        { ru: "остано́вка", en: "bus / tram stop", extra: "че́рез две остано́вки; выходи́ть на остано́вке" },
-        { ru: "перехо́д", en: "crosswalk / underpass / metro transfer", extra: "подзе́мный / пешехо́дный перехо́д" },
-        { ru: "перекрёсток", en: "intersection / crossroads", extra: "на большо́м перекрёстке нале́во" },
-        { ru: "светофо́р", en: "traffic light", extra: "по́сле светофо́ра иди́те пря́мо" },
-        { ru: "двор / а́рка", en: "courtyard / archway", extra: "вход со двора́; поверни́ в а́рку" },
-        { ru: "прое́зд / проездно́й", en: "fare / transit pass", extra: "оплати́ть прое́зд ка́ртой («Тро́йка», «Подоро́жник»)" }
+        { ru: "переса́дка", grammar: "noun (f., velar -к) · Gen. pl. переса́док (fleeting о)", en: "transfer / connection", extra: "е́хать с переса́дкой / без переса́док" },
+        { ru: "ве́тка (метро́)", grammar: "noun (f., velar -к) · Gen. pl. ве́ток (fleeting о); метро́ (n., indecl.)", en: "metro line (spoken)", extra: "кра́сная / си́няя / кольцева́я ве́тка" },
+        { ru: "остано́вка", grammar: "noun (f., velar -к) · Gen. pl. остано́вок (fleeting о); takes на + Prep.", en: "bus / tram stop", extra: "че́рез две остано́вки; выходи́ть на остано́вке" },
+        { ru: "перехо́д", grammar: "noun (m., hard) · Gen. перехо́да, pl. перехо́ды", en: "crosswalk / underpass / metro transfer", extra: "подзе́мный / пешехо́дный перехо́д" },
+        { ru: "перекрёсток", grammar: "noun (m., fleeting о, velar -к) · Gen. перекрёстка, Prep. на перекрёстке", en: "intersection / crossroads", extra: "на большо́м перекрёстке нале́во" },
+        { ru: "светофо́р", grammar: "noun (m., hard) · Gen. светофо́ра, pl. светофо́ры", en: "traffic light", extra: "по́сле светофо́ра иди́те пря́мо" },
+        { ru: "двор / а́рка", grammar: "nouns (m. / f.) · двор (end-stressed: двора́, во дворе́); а́рка (Gen. pl. а́рок, fleeting о)", en: "courtyard / archway", extra: "вход со двора́; поверни́ в а́рку" },
+        { ru: "прое́зд / проездно́й", grammar: "nouns (m.) · прое́зд (hard); проездно́й (subst. adj. declined like adj.)", en: "fare / transit pass", extra: "оплати́ть прое́зд ка́ртой («Тро́йка», «Подоро́жник»)" }
       ]
     },
     {
       title: "Navigation & Landmark Phrases",
       items: [
-        { ru: "пря́мо / нале́во / напра́во", en: "straight / to the left / to the right", extra: "поверну́ть нале́во / напра́во" },
-        { ru: "на углу́", en: "on the corner", extra: "кофе́йня пря́мо на углу́" },
-        { ru: "напро́тив (+ Gen.)", en: "across from / opposite", extra: "пря́мо напро́тив вы́хода из метро́" },
-        { ru: "ря́дом с (+ Inst.)", en: "next to / right by", extra: "вход ря́дом с а́ркой / с апте́кой" },
-        { ru: "че́рез доро́гу", en: "across the street", extra: "перейти́ че́рез доро́гу" },
-        { ru: "пешко́м", en: "on foot", extra: "идти́ пешко́м мину́т де́сять" },
-        { ru: "вход / вы́ход", en: "entrance / exit", extra: "Вы́ход в го́род; вход со двора́" },
-        { ru: "ориенти́р", en: "landmark / visual reference point", extra: "Ориенти́р — больша́я зелёная вы́веска." }
+        { ru: "пря́мо / нале́во / напра́во", grammar: "adv. of direction (invar.) · contrast location: сле́ва / спра́ва", en: "straight / to the left / to the right", extra: "поверну́ть нале́во / напра́во" },
+        { ru: "на углу́", grammar: "locative phrase · у́гол (m., fleeting о: угла́; special locative -у́: в/на углу́!)", en: "on the corner", extra: "кофе́йня пря́мо на углу́" },
+        { ru: "напро́тив (+ Gen.)", grammar: "prep. / adv. (invar.) · governs Genitive", en: "across from / opposite", extra: "пря́мо напро́тив вы́хода из метро́" },
+        { ru: "ря́дом с (+ Inst.)", grammar: "prep. phrase (invar.) · governs Instrumental", en: "next to / right by", extra: "вход ря́дом с а́ркой / с апте́кой" },
+        { ru: "че́рез доро́гу", grammar: "adv. phrase · че́рез + Acc. · доро́га (f., velar -г)", en: "across the street", extra: "перейти́ че́рез доро́гу" },
+        { ru: "пешко́м", grammar: "adv. (invar.) · fixed final stress (-ко́м)", en: "on foot", extra: "идти́ пешко́м мину́т де́сять" },
+        { ru: "вход / вы́ход", grammar: "nouns (m., hard) · Gen. вхо́да / вы́хода; вход со двора́", en: "entrance / exit", extra: "Вы́ход в го́род; вход со двора́" },
+        { ru: "ориенти́р", grammar: "noun (m., hard) · Gen. ориенти́ра, pl. ориенти́ры", en: "landmark / visual reference point", extra: "Ориенти́р — больша́я зелёная вы́веска." }
       ]
     }
   ],

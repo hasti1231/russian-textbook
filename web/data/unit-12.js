@@ -158,40 +158,40 @@ window.TEXTBOOK_DATA.units.push({
     {
       title: "Society, Generations & Traditions",
       items: [
-        { ru: "поколе́ние", en: "generation", extra: "ста́ршее / молодо́е поколе́ние" },
-        { ru: "це́нности", en: "values (plural)", extra: "семе́йные / жи́зненные це́нности" },
-        { ru: "обы́чай", en: "custom, tradition", extra: "стари́нный / ме́стный обы́чай" },
-        { ru: "гостеприи́мство", en: "hospitality", extra: "кавка́зское / ру́сское гостеприи́мство" },
-        { ru: "пра́здник", en: "holiday, celebration", extra: "семе́йный / госуда́рственный пра́здник" },
-        { ru: "тост", en: "toast (mini-speech before drinking)", extra: "произнести́ / сказа́ть тост за + Acc." },
-        { ru: "угоще́ние", en: "treat, refreshments served to guests", extra: "дома́шнее угоще́ние" },
-        { ru: "совреме́нность", en: "modernity, contemporary life", extra: "тради́ции и совреме́нность" },
-        { ru: "переме́ны", en: "changes, shifts", extra: "не боя́ться переме́н" }
+        { ru: "поколе́ние", grammar: "noun (n., -ие decl.) · Prep. о поколе́нии (-ии!), Gen. pl. поколе́ний", en: "generation", extra: "ста́ршее / молодо́е поколе́ние" },
+        { ru: "це́нности", grammar: "noun (f. pl.; sg. це́нность 3rd decl. -ь) · Gen. pl. це́нностей, Instr. pl. це́нностями", en: "values (plural)", extra: "семе́йные / жи́зненные це́нности" },
+        { ru: "обы́чай", grammar: "noun (m., -й decl.) · Gen. обы́чая, pl. обы́чаи, Gen. pl. обы́чаев", en: "custom, tradition", extra: "стари́нный / ме́стный обы́чай" },
+        { ru: "гостеприи́мство", grammar: "noun (n., hard, sg. only) · Gen. гостеприи́мства", en: "hospitality", extra: "кавка́зское / ру́сское гостеприи́мство" },
+        { ru: "пра́здник", grammar: "noun (m., velar -к) · silent «д»; Gen. пра́здника, pl. пра́здники", en: "holiday, celebration", extra: "семе́йный / госуда́рственный пра́здник" },
+        { ru: "тост", grammar: "noun (m., hard) · Gen. то́ста, pl. то́сты · за + Acc.", en: "toast (mini-speech before drinking)", extra: "произнести́ / сказа́ть тост за + Acc." },
+        { ru: "угоще́ние", grammar: "noun (n., -ие decl.) · Prep. об угоще́нии (-ии!), Gen. pl. угоще́ний", en: "treat, refreshments served to guests", extra: "дома́шнее угоще́ние" },
+        { ru: "совреме́нность", grammar: "noun (f., 3rd decl. -ь, sg. only) · Gen./Dat./Prep. -ости, Instr. -остью", en: "modernity, contemporary life", extra: "тради́ции и совреме́нность" },
+        { ru: "переме́ны", grammar: "noun (f. pl.; sg. переме́на) · Gen. pl. переме́н (zero ending)", en: "changes, shifts", extra: "не боя́ться переме́н" }
       ]
     },
     {
       title: "Change, Celebration & Future Verbs",
       items: [
-        { ru: "сохраня́ть / сохрани́ть", en: "to preserve, keep alive", extra: "сохраня́ть тради́ции / тёплые отноше́ния" },
-        { ru: "передава́ть / переда́ть", en: "to pass down, hand over", extra: "передава́ть о́пыт из поколе́ния в поколе́ние" },
-        { ru: "отмеча́ть / отме́тить", en: "to celebrate; to note", extra: "отмеча́ть Но́вый год с друзья́ми" },
-        { ru: "зага́дывать / загада́ть жела́ние", en: "to make a wish", extra: "загада́ть жела́ние под бой кура́нтов" },
-        { ru: "подводи́ть / подвести́ ито́ги", en: "to sum up / take stock of results", extra: "подводи́ть ито́ги го́да" },
-        { ru: "плани́ровать / сплани́ровать", en: "to plan", extra: "плани́ровать на не́сколько лет вперёд" },
-        { ru: "цени́ть", en: "to value, appreciate (НСВ)", extra: "цени́ть вре́мя с бли́зкими" }
+        { ru: "сохраня́ть / сохрани́ть", grammar: "verb (impf. I / pf. II) · pf. сохраню́, сохрани́шь (end-stressed)", en: "to preserve, keep alive", extra: "сохраня́ть тради́ции / тёплые отноше́ния" },
+        { ru: "передава́ть / переда́ть", grammar: "verb (impf. I / pf. irreg.) · передаю́ (-ва- drops) / переда́м, переда́шь; past пе́редал, передала́", en: "to pass down, hand over", extra: "передава́ть о́пыт из поколе́ния в поколе́ние" },
+        { ru: "отмеча́ть / отме́тить", grammar: "verb (impf. I / pf. II) · pf. отме́чу, отме́тишь (т→ч)", en: "to celebrate; to note", extra: "отмеча́ть Но́вый год с друзья́ми" },
+        { ru: "зага́дывать / загада́ть жела́ние", grammar: "verb phrase (impf./pf., I) · -а́дываю / -ада́ю · жела́ние (n., -ие decl.)", en: "to make a wish", extra: "загада́ть жела́ние под бой кура́нтов" },
+        { ru: "подводи́ть / подвести́ ито́ги", grammar: "verb phrase (impf. II / pf. I) · подвожу́ / подведу́ (past подвёл, подвела́) · ито́г (m., pl. ито́ги)", en: "to sum up / take stock of results", extra: "подводи́ть ито́ги го́да" },
+        { ru: "плани́ровать / сплани́ровать", grammar: "verb (impf./pf., I) · -ова-→-у-: плани́рую, -ешь", en: "to plan", extra: "плани́ровать на не́сколько лет вперёд" },
+        { ru: "цени́ть", grammar: "verb (impf. only, II) · ценю́, це́нишь (mobile stress)", en: "to value, appreciate (НСВ)", extra: "цени́ть вре́мя с бли́зкими" }
       ]
     },
     {
       title: "High-Frequency Verbal Adverbs & Numerals",
       items: [
-        { ru: "чита́я", en: "while reading (НСВ gerund)", extra: "Чита́я статью́, я выпи́сывал слова́." },
-        { ru: "ду́мая", en: "while thinking (НСВ gerund)", extra: "Ду́мая о бу́дущем, она́ улыбну́лась." },
-        { ru: "улыба́ясь", en: "smiling / while smiling (НСВ refl.)", extra: "Он отве́тил, улыба́ясь." },
-        { ru: "поду́мав", en: "having thought / after thinking (СВ)", extra: "Поду́мав мину́ту, он согласи́лся." },
-        { ru: "верну́вшись", en: "having returned / upon returning (СВ refl.)", extra: "Верну́вшись домо́й, я сра́зу лёг спать." },
-        { ru: "узна́в", en: "having found out / upon learning (СВ)", extra: "Узна́в об э́том, все обра́довались." },
-        { ru: "проце́нт", en: "percent", extra: "о́коло тридцати́ проце́нтов" },
-        { ru: "большинство́", en: "majority, most", extra: "большинство́ люде́й / россия́н" }
+        { ru: "чита́я", grammar: "verbal adverb / gerund (impf., invar.) · simultaneous action; from чита́ть", en: "while reading (НСВ gerund)", extra: "Чита́я статью́, я выпи́сывал слова́." },
+        { ru: "ду́мая", grammar: "verbal adverb / gerund (impf., invar.) · simultaneous action; from ду́мать", en: "while thinking (НСВ gerund)", extra: "Ду́мая о бу́дущем, она́ улыбну́лась." },
+        { ru: "улыба́ясь", grammar: "verbal adverb / gerund (impf., refl., invar.) · -сь after vowel; from улыба́ться", en: "smiling / while smiling (НСВ refl.)", extra: "Он отве́тил, улыба́ясь." },
+        { ru: "поду́мав", grammar: "verbal adverb / gerund (pf., invar.) · prior completed action; from поду́мать", en: "having thought / after thinking (СВ)", extra: "Поду́мав мину́ту, он согласи́лся." },
+        { ru: "верну́вшись", grammar: "verbal adverb / gerund (pf., refl., invar.) · -вшись; from верну́ться", en: "having returned / upon returning (СВ refl.)", extra: "Верну́вшись домо́й, я сра́зу лёг спать." },
+        { ru: "узна́в", grammar: "verbal adverb / gerund (pf., invar.) · prior completed action; from узна́ть", en: "having found out / upon learning (СВ)", extra: "Узна́в об э́том, все обра́довались." },
+        { ru: "проце́нт", grammar: "noun (m., hard) · Gen. sg. проце́нта, Gen. pl. проце́нтов (2–4 проце́нта, 5+ проце́нтов)", en: "percent", extra: "о́коло тридцати́ проце́нтов" },
+        { ru: "большинство́", grammar: "noun (n., end-stressed, sg. only) · + Gen. pl. (большинство́ люде́й); Gen. большинства́", en: "majority, most", extra: "большинство́ люде́й / россия́н" }
       ]
     }
   ],

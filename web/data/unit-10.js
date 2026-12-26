@@ -158,40 +158,40 @@ window.TEXTBOOK_DATA.units.push({
     {
       title: "Media, News & Tech (Ме́диа, но́вости и техноло́гии)",
       items: [
-        { ru: "заголо́вок", en: "headline, title", extra: "крича́щий заголо́вок (clickbait headline)" },
-        { ru: "исто́чник", en: "source (of information)", extra: "надёжный / прове́ренный исто́чник" },
-        { ru: "ле́нта", en: "news feed, social media feed", extra: "листа́ть ле́нту (scroll the feed)" },
-        { ru: "подка́ст", en: "podcast", extra: "слу́шать подка́ст в доро́ге" },
-        { ru: "подпи́счик", en: "subscriber, follower", extra: "миллио́н подпи́счиков (Gen. pl.)" },
-        { ru: "алгори́тм", en: "algorithm", extra: "алгори́тмы рекоменда́ций" },
-        { ru: "нейросе́ть", en: "neural network / AI tool", extra: "Everyday Russian word for generative AI" },
-        { ru: "конфиденциа́льность", en: "privacy, confidentiality", extra: "настро́йки конфиденциа́льности" },
-        { ru: "уведомле́ние", en: "notification, alert", extra: "отключи́ть уведомле́ния" }
+        { ru: "заголо́вок", grammar: "noun (m., fleeting о, velar -к) · Gen. заголо́вка, pl. заголо́вки", en: "headline, title", extra: "крича́щий заголо́вок (clickbait headline)" },
+        { ru: "исто́чник", grammar: "noun (m., velar -к) · Gen. исто́чника, pl. исто́чники", en: "source (of information)", extra: "надёжный / прове́ренный исто́чник" },
+        { ru: "ле́нта", grammar: "noun (f., hard) · Gen. ле́нты, Gen. pl. лент", en: "news feed, social media feed", extra: "листа́ть ле́нту (scroll the feed)" },
+        { ru: "подка́ст", grammar: "noun (m., hard) · Gen. подка́ста, pl. подка́сты", en: "podcast", extra: "слу́шать подка́ст в доро́ге" },
+        { ru: "подпи́счик", grammar: "noun (m., anim., velar -к) · Acc. = Gen. подпи́счика, Gen. pl. подпи́счиков", en: "subscriber, follower", extra: "миллио́н подпи́счиков (Gen. pl.)" },
+        { ru: "алгори́тм", grammar: "noun (m., hard) · Gen. алгори́тма, pl. алгори́тмы", en: "algorithm", extra: "алгори́тмы рекоменда́ций" },
+        { ru: "нейросе́ть", grammar: "noun (f., 3rd decl. -ь) · Gen./Dat./Prep. нейросе́ти (loc. в нейросети́), Instr. нейросе́тью, pl. нейросе́ти", en: "neural network / AI tool", extra: "Everyday Russian word for generative AI" },
+        { ru: "конфиденциа́льность", grammar: "noun (f., 3rd decl. -ь, sg. only) · Gen./Dat./Prep. -ости, Instr. -остью", en: "privacy, confidentiality", extra: "настро́йки конфиденциа́льности" },
+        { ru: "уведомле́ние", grammar: "noun (n., -ие decl.) · Prep. об уведомле́нии (-ии!), Gen. pl. уведомле́ний", en: "notification, alert", extra: "отключи́ть уведомле́ния" }
       ]
     },
     {
       title: "Reporting & Verification Verbs (Глаго́лы ре́чи и прове́рки)",
       items: [
-        { ru: "сообща́ть / сообщи́ть", en: "to report, announce, inform", extra: "В новостя́х сообща́ют, что... (о + Prep.)" },
-        { ru: "утвержда́ть", en: "to claim, assert, maintain (НСВ)", extra: "А́вторы утвержда́ют, что..." },
-        { ru: "проверя́ть / прове́рить", en: "to check, verify, fact-check", extra: "прове́рить информа́цию и фа́кты" },
-        { ru: "ссыла́ться / сосла́ться", en: "to cite, refer to", extra: "на + Accusative (ссыла́ться на исто́чник)" },
-        { ru: "публикова́ть / опубликова́ть", en: "to publish, post", extra: "опубликова́ть статью́ / иссле́дование" },
-        { ru: "удаля́ть / удали́ть", en: "to delete, remove", extra: "удали́ть пост / акка́унт (stress: он удали́т!)" },
-        { ru: "уточня́ть / уточни́ть", en: "to clarify, double-check details", extra: "уточни́ть, бу́дет ли встре́ча" },
-        { ru: "пересыла́ть / пересла́ть", en: "to forward (a message/post)", extra: "пересла́ть сообще́ние колле́ге" }
+        { ru: "сообща́ть / сообщи́ть", grammar: "verb (impf. I / pf. II) · pf. сообщу́, сообщи́шь (end-stressed) · о + Prep.", en: "to report, announce, inform", extra: "В новостя́х сообща́ют, что... (о + Prep.)" },
+        { ru: "утвержда́ть", grammar: "verb (impf. only for 'assert', I) · утвержда́ю, -ешь", en: "to claim, assert, maintain (НСВ)", extra: "А́вторы утвержда́ют, что..." },
+        { ru: "проверя́ть / прове́рить", grammar: "verb (impf. I / pf. II) · pf. прове́рю, прове́ришь", en: "to check, verify, fact-check", extra: "прове́рить информа́цию и фа́кты" },
+        { ru: "ссыла́ться / сосла́ться", grammar: "verb (impf./pf., I, refl.) · pf. сошлю́сь, сошлёшься (с→ш) · на + Acc.", en: "to cite, refer to", extra: "на + Accusative (ссыла́ться на исто́чник)" },
+        { ru: "публикова́ть / опубликова́ть", grammar: "verb (impf./pf., I) · -ова-→-у-: публику́ю, -ешь", en: "to publish, post", extra: "опубликова́ть статью́ / иссле́дование" },
+        { ru: "удаля́ть / удали́ть", grammar: "verb (impf. I / pf. II) · pf. удалю́, удали́шь, удали́т (end-stressed!)", en: "to delete, remove", extra: "удали́ть пост / акка́унт (stress: он удали́т!)" },
+        { ru: "уточня́ть / уточни́ть", grammar: "verb (impf. I / pf. II) · pf. уточню́, уточни́шь (end-stressed)", en: "to clarify, double-check details", extra: "уточни́ть, бу́дет ли встре́ча" },
+        { ru: "пересыла́ть / пересла́ть", grammar: "verb (impf./pf., I) · pf. перешлю́, перешлёшь (с→ш)", en: "to forward (a message/post)", extra: "пересла́ть сообще́ние колле́ге" }
       ]
     },
     {
       title: "Time & Sequence Connectors (Временны́е сою́зы)",
       items: [
-        { ru: "пока́", en: "while (simultaneous actions)", extra: "Usually + imperfective: пока́ я е́ду в метро́" },
-        { ru: "пока́ не", en: "until (waiting for a milestone)", extra: "Usually + perfective: пока́ не прове́рим фа́кты" },
-        { ru: "как то́лько", en: "as soon as", extra: "Как то́лько вы́шла но́вость, все написа́ли о ней." },
-        { ru: "пре́жде чем", en: "before (+ infinitive, same subject)", extra: "Пре́жде чем репо́стить, прове́рь исто́чник." },
-        { ru: "до того́ как", en: "before (+ full clause)", extra: "До того́ как появи́лись соцсе́ти..." },
-        { ru: "по́сле того́ как", en: "after (+ full clause)", extra: "По́сле того́ как пост удали́ли, спор ути́х." },
-        { ru: "с тех пор как", en: "ever since", extra: "С тех пор как я отключи́л уведомле́ния, рабо́тать ста́ло ле́гче." }
+        { ru: "пока́", grammar: "conj. (invar.) · + impf. for simultaneous actions", en: "while (simultaneous actions)", extra: "Usually + imperfective: пока́ я е́ду в метро́" },
+        { ru: "пока́ не", grammar: "conj. (invar.) · + pf. ('until'); «не» here is NOT negative!", en: "until (waiting for a milestone)", extra: "Usually + perfective: пока́ не прове́рим фа́кты" },
+        { ru: "как то́лько", grammar: "conj. (invar.) · typically paired with pf. verbs", en: "as soon as", extra: "Как то́лько вы́шла но́вость, все написа́ли о ней." },
+        { ru: "пре́жде чем", grammar: "conj. (invar.) · + Inf. (same subject) or full clause", en: "before (+ infinitive, same subject)", extra: "Пре́жде чем репо́стить, прове́рь исто́чник." },
+        { ru: "до того́ как", grammar: "conj. (invar.) · + full clause (comma before до or как)", en: "before (+ full clause)", extra: "До того́ как появи́лись соцсе́ти..." },
+        { ru: "по́сле того́ как", grammar: "conj. (invar.) · + full clause (usually pf. past)", en: "after (+ full clause)", extra: "По́сле того́ как пост удали́ли, спор ути́х." },
+        { ru: "с тех пор как", grammar: "conj. (invar.) · пора́ (f., Gen. pl. пор); introduces ongoing state since past point", en: "ever since", extra: "С тех пор как я отключи́л уведомле́ния, рабо́тать ста́ло ле́гче." }
       ]
     }
   ],

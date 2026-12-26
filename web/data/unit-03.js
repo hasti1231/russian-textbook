@@ -158,40 +158,40 @@ window.TEXTBOOK_DATA.units.push({
     {
       title: "Expressing Opinions & Hedging",
       items: [
-        { ru: "то́чка зре́ния", en: "point of view / perspective", extra: "с мое́й то́чки зре́ния (from my point of view)" },
-        { ru: "на мой взгляд", en: "in my view / to my mind", extra: "Polite, slightly more refined than «по-мо́ему»" },
-        { ru: "по-мо́ему", en: "in my opinion / I think", extra: "Always hyphenated; stress on «мо́-»" },
-        { ru: "де́ло в том, что…", en: "the thing is that…", extra: "Essential phrase for introducing your reason" },
-        { ru: "с одно́й стороны́… с друго́й стороны́…", en: "on the one hand… on the other hand…", extra: "Gold standard for balanced B1 arguments" },
-        { ru: "че́стно говоря́", en: "honestly speaking / frankly", extra: "Softens a candid opinion" },
-        { ru: "всё-таки", en: "still / after all / nevertheless", extra: "Я всё-таки ду́маю, что ты прав." },
-        { ru: "по кра́йней ме́ре", en: "at least", extra: "По кра́йней ме́ре, там жильё деше́вле." }
+        { ru: "то́чка зре́ния", grammar: "noun phrase · то́чка (f., Gen. pl. то́чек) + зре́ние (n., Gen. зре́ния)", en: "point of view / perspective", extra: "с мое́й то́чки зре́ния (from my point of view)" },
+        { ru: "на мой взгляд", grammar: "parenthetical phrase · взгляд (m., hard; Acc. sg.)", en: "in my view / to my mind", extra: "Polite, slightly more refined than «по-мо́ему»" },
+        { ru: "по-мо́ему", grammar: "adv. / parenthetical (invar.) · always hyphenated; set off by commas", en: "in my opinion / I think", extra: "Always hyphenated; stress on «мо́-»" },
+        { ru: "де́ло в том, что…", grammar: "clause frame · де́ло (n., pl. дела́) + Prep. of то", en: "the thing is that…", extra: "Essential phrase for introducing your reason" },
+        { ru: "с одно́й стороны́… с друго́й стороны́…", grammar: "discourse pair · сторона́ (f., Acc. сто́рону, Gen. стороны́)", en: "on the one hand… on the other hand…", extra: "Gold standard for balanced B1 arguments" },
+        { ru: "че́стно говоря́", grammar: "parenthetical phrase (invar.) · impf. gerund of говори́ть", en: "honestly speaking / frankly", extra: "Softens a candid opinion" },
+        { ru: "всё-таки", grammar: "particle / conj. (invar.) · always hyphenated", en: "still / after all / nevertheless", extra: "Я всё-таки ду́маю, что ты прав." },
+        { ru: "по кра́йней ме́ре", grammar: "parenthetical phrase (invar.) · Dat. f. (кра́йний soft adj. + ме́ра f.)", en: "at least", extra: "По кра́йней ме́ре, там жильё деше́вле." }
       ]
     },
     {
       title: "Feelings & Impersonal States (Dative + Adverb)",
       items: [
-        { ru: "ску́чно", en: "bored / boring", extra: "Мне ску́чно (I'm bored) — NOT «я ску́чный»!" },
-        { ru: "оби́дно", en: "hurt / frustrating / a shame", extra: "Мне ужа́сно оби́дно за тебя́." },
-        { ru: "нело́вко", en: "awkward / uncomfortable", extra: "Ему́ ста́ло нело́вко в э́той ситуа́ции." },
-        { ru: "сты́дно", en: "ashamed / embarrassed", extra: "Мне сты́дно, что я опозда́л." },
-        { ru: "жаль / жа́лко", en: "sorry / a pity (жа́лко is more spoken)", extra: "Мне жаль вре́мени / Мне его́ жа́лко." },
-        { ru: "всё равно́", en: "all the same / don't care", extra: "Мне всё равно́, куда́ пойти́." },
-        { ru: "не́когда", en: "have no time", extra: "Stress on «не́-»! Мне сейча́с не́когда." },
-        { ru: "повезло́", en: "got lucky (past impersonal of везти́)", extra: "Нам повезло́ с пого́дой! (Present: везёт)" }
+        { ru: "ску́чно", grammar: "pred. / adv. (invar.) · takes Dative experiencer (мне ску́чно)", en: "bored / boring", extra: "Мне ску́чно (I'm bored) — NOT «я ску́чный»!" },
+        { ru: "оби́дно", grammar: "pred. / adv. (invar.) · takes Dative experiencer (мне оби́дно)", en: "hurt / frustrating / a shame", extra: "Мне ужа́сно оби́дно за тебя́." },
+        { ru: "нело́вко", grammar: "pred. / adv. (invar.) · takes Dative experiencer (ему́ нело́вко)", en: "awkward / uncomfortable", extra: "Ему́ ста́ло нело́вко в э́той ситуа́ции." },
+        { ru: "сты́дно", grammar: "pred. / adv. (invar.) · takes Dative experiencer (мне сты́дно)", en: "ashamed / embarrassed", extra: "Мне сты́дно, что я опозда́л." },
+        { ru: "жаль / жа́лко", grammar: "pred. (invar.) · Dat. experiencer + Acc. (anim.) or Gen. (inanim./abstract)", en: "sorry / a pity (жа́лко is more spoken)", extra: "Мне жаль вре́мени / Мне его́ жа́лко." },
+        { ru: "всё равно́", grammar: "pred. / adv. (invar.) · takes Dative experiencer (мне всё равно́)", en: "all the same / don't care", extra: "Мне всё равно́, куда́ пойти́." },
+        { ru: "не́когда", grammar: "pred. (invar.) · Dat. + Inf. (fixed stress on не́-)", en: "have no time", extra: "Stress on «не́-»! Мне сейча́с не́когда." },
+        { ru: "повезло́", grammar: "impers. verb (pf. past n. of повезти́) · Dat. experiencer + с + Instr.; pres. везёт", en: "got lucky (past impersonal of везти́)", extra: "Нам повезло́ с пого́дой! (Present: везёт)" }
       ]
     },
     {
       title: "Arguing, Agreeing & Persuading Verbs (Aspect Pairs + Cases)",
       items: [
-        { ru: "спо́рить / поспо́рить", en: "to argue / debate / bet", extra: "с + Instrumental (person), о + Prep. (topic)" },
-        { ru: "соглаша́ться / согласи́ться", en: "to agree", extra: "с + Instrumental (с тобо́й, с мне́нием)" },
-        { ru: "возража́ть / возрази́ть", en: "to object / push back", extra: "про́тив + Genitive (or + Dative person)" },
-        { ru: "убежда́ть / убеди́ть", en: "to convince / persuade", extra: "Acc. person + в + Prep. (убеди́ть его́ в э́том)" },
-        { ru: "сомнева́ться", en: "to doubt / be unsure (НСВ)", extra: "в + Prep. (сомнева́юсь в э́том); no direct Acc.!" },
-        { ru: "счита́ть / посчита́ть", en: "to consider / hold the view (also: count)", extra: "Я счита́ю, что… / счита́ть + Acc. + Inst." },
-        { ru: "признава́ть / призна́ть", en: "to admit / acknowledge", extra: "Я признаю́, что был не прав." },
-        { ru: "обсужда́ть / обсуди́ть", en: "to discuss / talk through", extra: "+ Acc. direct object (обсужда́ть пробле́му — NO «о»!)" }
+        { ru: "спо́рить / поспо́рить", grammar: "verb (impf./pf., II) · спо́рю, спо́ришь · с + Instr., о + Prep.", en: "to argue / debate / bet", extra: "с + Instrumental (person), о + Prep. (topic)" },
+        { ru: "соглаша́ться / согласи́ться", grammar: "verb (impf. I / pf. II, refl.) · pf. соглашу́сь, согласи́шься (с→ш) · с + Instr.", en: "to agree", extra: "с + Instrumental (с тобо́й, с мне́нием)" },
+        { ru: "возража́ть / возрази́ть", grammar: "verb (impf. I / pf. II) · pf. возражу́, возрази́шь (з→ж) · про́тив + Gen. / + Dat.", en: "to object / push back", extra: "про́тив + Genitive (or + Dative person)" },
+        { ru: "убежда́ть / убеди́ть", grammar: "verb (impf. I / pf. II) · pf. defective: NO 1sg form! (2sg убеди́шь; use смогу́ убеди́ть)", en: "to convince / persuade", extra: "Acc. person + в + Prep. (убеди́ть его́ в э́том)" },
+        { ru: "сомнева́ться", grammar: "verb (impf. only, I, refl.) · сомнева́юсь, -ешься · в + Prep.", en: "to doubt / be unsure (НСВ)", extra: "в + Prep. (сомнева́юсь в э́том); no direct Acc.!" },
+        { ru: "счита́ть / посчита́ть", grammar: "verb (impf./pf., I) · счита́ю, -ешь · + Acc. + Instr. (consider X to be Y)", en: "to consider / hold the view (also: count)", extra: "Я счита́ю, что… / счита́ть + Acc. + Inst." },
+        { ru: "признава́ть / призна́ть", grammar: "verb (impf./pf., I) · impf. признаю́, признаёшь (-ва- drops); pf. призна́ю", en: "to admit / acknowledge", extra: "Я признаю́, что был не прав." },
+        { ru: "обсужда́ть / обсуди́ть", grammar: "verb (impf. I / pf. II) · pf. обсужу́, обсу́дишь (д→ж, mobile stress) · + direct Acc.", en: "to discuss / talk through", extra: "+ Acc. direct object (обсужда́ть пробле́му — NO «о»!)" }
       ]
     }
   ],

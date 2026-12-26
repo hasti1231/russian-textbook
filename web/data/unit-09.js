@@ -158,40 +158,40 @@ window.TEXTBOOK_DATA.units.push({
     {
       title: "Decisions, Risk & Regret",
       items: [
-        { ru: "вы́бор", en: "choice, decision", extra: "сде́лать вы́бор · стоя́ть пе́ред вы́бором" },
-        { ru: "сомне́ние", en: "doubt, hesitation", extra: "без сомне́ния · му́читься сомне́ниями" },
-        { ru: "риск", en: "risk", extra: "идти́ на риск · опра́вданный риск" },
-        { ru: "плю́сы и ми́нусы", en: "pros and cons", extra: "взве́сить все плю́сы и ми́нусы" },
-        { ru: "после́дствия (pl.)", en: "consequences", extra: "ду́мать о после́дствиях · серьёзные после́дствия" },
-        { ru: "интуи́ция", en: "intuition, gut feeling", extra: "доверя́ть интуи́ции · интуи́ция подска́зывает" },
-        { ru: "шанс", en: "chance, opportunity", extra: "упусти́ть шанс · дать себе́ шанс" },
-        { ru: "сожале́ние", en: "regret", extra: "к сожале́нию · жить без сожале́ний" }
+        { ru: "вы́бор", grammar: "noun (m., hard, usually sg.) · Gen. вы́бора", en: "choice, decision", extra: "сде́лать вы́бор · стоя́ть пе́ред вы́бором" },
+        { ru: "сомне́ние", grammar: "noun (n., -ие decl.) · Prep. в сомне́нии (-ии!), Gen. pl. сомне́ний", en: "doubt, hesitation", extra: "без сомне́ния · му́читься сомне́ниями" },
+        { ru: "риск", grammar: "noun (m., velar -к) · Gen. ри́ска, pl. ри́ски", en: "risk", extra: "идти́ на риск · опра́вданный риск" },
+        { ru: "плю́сы и ми́нусы", grammar: "noun phrase (m. pl.) · плюс (m.), ми́нус (m.); Gen. pl. плю́сов, ми́нусов", en: "pros and cons", extra: "взве́сить все плю́сы и ми́нусы" },
+        { ru: "после́дствия (pl.)", grammar: "noun (n., -ие decl., usually pl.) · sg. после́дствие; Gen. pl. после́дствий", en: "consequences", extra: "ду́мать о после́дствиях · серьёзные после́дствия" },
+        { ru: "интуи́ция", grammar: "noun (f., -ия decl., sg. only) · Dat./Prep. интуи́ции (-ии!)", en: "intuition, gut feeling", extra: "доверя́ть интуи́ции · интуи́ция подска́зывает" },
+        { ru: "шанс", grammar: "noun (m., hard) · Gen. ша́нса, pl. ша́нсы, Gen. pl. ша́нсов", en: "chance, opportunity", extra: "упусти́ть шанс · дать себе́ шанс" },
+        { ru: "сожале́ние", grammar: "noun (n., -ие decl.) · Prep. о сожале́нии (-ии!), Gen. pl. сожале́ний", en: "regret", extra: "к сожале́нию · жить без сожале́ний" }
       ]
     },
     {
       title: "Decision & Reflection Verbs (Aspect Pairs + Case)",
       items: [
-        { ru: "реша́ться / реши́ться", en: "to make up one's mind, dare to", extra: "на + Accusative (реши́ться на перее́зд)" },
-        { ru: "сомнева́ться (НСВ)", en: "to doubt, hesitate", extra: "в + Prepositional (сомнева́ться в вы́боре)" },
-        { ru: "жале́ть / пожале́ть", en: "to regret, feel sorry about", extra: "о + Prepositional (пожале́ть о реше́нии)" },
-        { ru: "сове́товаться / посове́товаться", en: "to consult, ask advice from", extra: "с + Instrumental (посове́товаться с друзья́ми)" },
-        { ru: "переду́мывать / переду́мать", en: "to change one's mind", extra: "переду́мать в после́дний моме́нт" },
-        { ru: "рискова́ть / рискну́ть", en: "to take a risk", extra: "+ Infinitive / Instrumental (рискну́ть и попро́бовать)" },
-        { ru: "взве́шивать / взве́сить", en: "to weigh (options, pros & cons)", extra: "взве́сить все «за» и «про́тив»" },
-        { ru: "упуска́ть / упусти́ть", en: "to miss out on (a chance)", extra: "упусти́ть возмо́жность / шанс" }
+        { ru: "реша́ться / реши́ться", grammar: "verb (impf. I / pf. II, refl.) · pf. решу́сь, реши́шься · на + Acc. / + Inf.", en: "to make up one's mind, dare to", extra: "на + Accusative (реши́ться на перее́зд)" },
+        { ru: "сомнева́ться (НСВ)", grammar: "verb (impf. only, I, refl.) · сомнева́юсь, -ешься · в + Prep.", en: "to doubt, hesitate", extra: "в + Prepositional (сомнева́ться в вы́боре)" },
+        { ru: "жале́ть / пожале́ть", grammar: "verb (impf./pf., I) · жале́ю, -ешь · о + Prep. (regret) / + Acc. (pity)", en: "to regret, feel sorry about", extra: "о + Prepositional (пожале́ть о реше́нии)" },
+        { ru: "сове́товаться / посове́товаться", grammar: "verb (impf./pf., I, refl.) · -ова-→-у-: сове́туюсь, -ешься · с + Instr.", en: "to consult, ask advice from", extra: "с + Instrumental (посове́товаться с друзья́ми)" },
+        { ru: "переду́мывать / переду́мать", grammar: "verb (impf./pf., I) · -у́мываю / -у́маю", en: "to change one's mind", extra: "переду́мать в после́дний моме́нт" },
+        { ru: "рискова́ть / рискну́ть", grammar: "verb (impf./pf., I) · impf. риску́ю (-ова-→-у-); pf. рискну́, рискнёшь · + Instr. / + Inf.", en: "to take a risk", extra: "+ Infinitive / Instrumental (рискну́ть и попро́бовать)" },
+        { ru: "взве́шивать / взве́сить", grammar: "verb (impf. I / pf. II) · pf. взве́шу, взве́сишь (с→ш)", en: "to weigh (options, pros & cons)", extra: "взве́сить все «за» и «про́тив»" },
+        { ru: "упуска́ть / упусти́ть", grammar: "verb (impf. I / pf. II) · pf. упущу́, упу́стишь (ст→щ, mobile stress)", en: "to miss out on (a chance)", extra: "упусти́ть возмо́жность / шанс" }
       ]
     },
     {
       title: "Indefinite, Negative & Concessive Anchors",
       items: [
-        { ru: "кто́-то / что́-то", en: "someone / something (specific, unknown)", extra: "Кто́-то звони́л, пока́ тебя́ не́ было." },
-        { ru: "кто́-нибудь / что́-нибудь", en: "anyone / anything (open, hypothetical)", extra: "Посове́туйся с ке́м-нибудь!" },
-        { ru: "ко́е-кто́ / ко́е-что́", en: "a certain someone / a few things", extra: "Я уже́ ко́е с кем поговори́ла." },
-        { ru: "никто́ / ничто́ (ничего́)", en: "nobody / nothing (always + не!)", extra: "Я ни о чём не жале́ю." },
-        { ru: "не́кого / не́чего", en: "no one to / nothing to (+ Inf.)", extra: "Мне да́же не́ с кем посове́товаться." },
-        { ru: "не́когда / не́куда", en: "no time to / nowhere to (+ Inf.)", extra: "Ему́ ве́чно не́когда отдохну́ть." },
-        { ru: "хотя́ (хоть)", en: "although, even though (+ clause)", extra: "Хотя́ риск большо́й, о́ффер круто́й." },
-        { ru: "несмотря́ на (+ Acc.) / несмотря́ на то что", en: "despite (+ noun) / even though (+ clause)", extra: "Несмотря́ на страх / Несмотря́ на то что стра́шно…" }
+        { ru: "кто́-то / что́-то", grammar: "indef. pron. · base кто/что declines (кого́-то, че́м-то); particle -то invariable", en: "someone / something (specific, unknown)", extra: "Кто́-то звони́л, пока́ тебя́ не́ было." },
+        { ru: "кто́-нибудь / что́-нибудь", grammar: "indef. pron. · base кто/что declines (кому́-нибудь, с ке́м-нибудь); -нибудь invar.", en: "anyone / anything (open, hypothetical)", extra: "Посове́туйся с ке́м-нибудь!" },
+        { ru: "ко́е-кто́ / ко́е-что́", grammar: "indef. pron. · declines; preposition splits prefix: ко́е с кем, ко́е о чём!", en: "a certain someone / a few things", extra: "Я уже́ ко́е с кем поговори́ла." },
+        { ru: "никто́ / ничто́ (ничего́)", grammar: "neg. pron. · declines + requires «не»; prep. splits: ни с кем, ни о чём!", en: "nobody / nothing (always + не!)", extra: "Я ни о чём не жале́ю." },
+        { ru: "не́кого / не́чего", grammar: "neg. pred. pron. (no Nom.!) · + Dat. + Inf.; prep. splits: не́ с кем, не́ о чем!", en: "no one to / nothing to (+ Inf.)", extra: "Мне да́же не́ с кем посове́товаться." },
+        { ru: "не́когда / не́куда", grammar: "neg. pred. adv. (invar.) · + Dat. + Inf.; fixed stress on не́-", en: "no time to / nowhere to (+ Inf.)", extra: "Ему́ ве́чно не́когда отдохну́ть." },
+        { ru: "хотя́ (хоть)", grammar: "conj. (invar.) · concessive (+ full clause; хоть is more spoken)", en: "although, even though (+ clause)", extra: "Хотя́ риск большо́й, о́ффер круто́й." },
+        { ru: "несмотря́ на (+ Acc.) / несмотря́ на то что", grammar: "prep. (+ Acc.) / conj. (+ clause) · always written together (несмотря́)", en: "despite (+ noun) / even though (+ clause)", extra: "Несмотря́ на страх / Несмотря́ на то что стра́шно…" }
       ]
     }
   ],

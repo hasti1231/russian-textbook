@@ -158,41 +158,41 @@ window.TEXTBOOK_DATA.units.push({
     {
       title: "Symptoms & Seeing a Doctor / Pharmacist",
       items: [
-        { ru: "у меня́ боли́т / боля́т...", en: "my ... hurts / ache", extra: "Голова́ боли́т; глаза́ боля́т (Nominative body part!)" },
-        { ru: "температу́ра", en: "fever / body temperature", extra: "изме́рить температу́ру; у меня́ температу́ра 38" },
-        { ru: "на́сморк", en: "runny / stuffy nose", extra: "си́льный на́сморк; ка́пли от на́сморка" },
-        { ru: "ка́шель", en: "cough", extra: "сухо́й ка́шель; сиро́п от ка́шля (Gen. ка́шля!)" },
-        { ru: "давле́ние", en: "blood pressure", extra: "высо́кое / ни́зкое давле́ние; давле́ние ска́чет" },
-        { ru: "простуди́ться (НСВ: простужа́ться)", en: "to catch a cold", extra: "боя́ться простуди́ться; просту́да = a cold" },
-        { ru: "вы́здороветь (НСВ: выздора́вливать)", en: "to recover / get well", extra: "Выздора́вливай! (always НСВ imperative!)" },
-        { ru: "вы́писать реце́пт (НСВ: выпи́сывать)", en: "to write a prescription", extra: "Врач вы́писал реце́пт на антибио́тики" },
-        { ru: "больни́чный (лист)", en: "official sick leave / doctor's note", extra: "взять больни́чный; уйти́ на больни́чный" }
+        { ru: "у меня́ боли́т / боля́т...", grammar: "verb phrase (impf., II, 3rd person only) · sg. боли́т, pl. боля́т + Nom. subject", en: "my ... hurts / ache", extra: "Голова́ боли́т; глаза́ боля́т (Nominative body part!)" },
+        { ru: "температу́ра", grammar: "noun (f., hard) · Gen. температу́ры", en: "fever / body temperature", extra: "изме́рить температу́ру; у меня́ температу́ра 38" },
+        { ru: "на́сморк", grammar: "noun (m., velar -к, usually sg.) · Gen. на́сморка", en: "runny / stuffy nose", extra: "си́льный на́сморк; ка́пли от на́сморка" },
+        { ru: "ка́шель", grammar: "noun (m., soft -ь, fleeting е) · Gen. ка́шля, Instr. ка́шлем (usually sg.)", en: "cough", extra: "сухо́й ка́шель; сиро́п от ка́шля (Gen. ка́шля!)" },
+        { ru: "давле́ние", grammar: "noun (n., -ие decl.) · Prep. о давле́нии (ends in -ии!)", en: "blood pressure", extra: "высо́кое / ни́зкое давле́ние; давле́ние ска́чет" },
+        { ru: "простуди́ться (НСВ: простужа́ться)", grammar: "verb (pf. II / impf. I, refl.) · pf. простужу́сь, просту́дишься (д→ж, mobile stress)", en: "to catch a cold", extra: "боя́ться простуди́ться; просту́да = a cold" },
+        { ru: "вы́здороветь (НСВ: выздора́вливать)", grammar: "verb (pf. I / impf. I) · pf. вы́здоровею, -еешь (stress fixed on вы́-)", en: "to recover / get well", extra: "Выздора́вливай! (always НСВ imperative!)" },
+        { ru: "вы́писать реце́пт (НСВ: выпи́сывать)", grammar: "verb phrase (pf./impf., I) · pf. вы́пишу, вы́пишешь (с→ш, stress on вы́-); реце́пт (m.)", en: "to write a prescription", extra: "Врач вы́писал реце́пт на антибио́тики" },
+        { ru: "больни́чный (лист)", grammar: "noun (m., subst. adj.) · declined like adj. (Gen. больни́чного, на больни́чном); лист (m.)", en: "official sick leave / doctor's note", extra: "взять больни́чный; уйти́ на больни́чный" }
       ]
     },
     {
       title: "Habits, Rest & Phase Verbs",
       items: [
-        { ru: "привыка́ть / привы́кнуть", en: "to get used to", extra: "к + Dat. OR + НСВ infinitive (привы́к встава́ть ра́но)" },
-        { ru: "броса́ть / бро́сить", en: "to quit / give up (a habit)", extra: "+ НСВ infinitive ONLY (бро́сить кури́ть)" },
-        { ru: "перестава́ть / переста́ть", en: "to stop / cease doing", extra: "+ НСВ infinitive ONLY (переста́нь волнова́ться!)" },
-        { ru: "восстана́вливаться / восстанови́ться", en: "to recover / recharge", extra: "Watch НСВ stress on -на́в-: восстана́вливаться!" },
-        { ru: "соблюда́ть режи́м", en: "to stick to a routine / schedule", extra: "соблюда́ть режи́м сна и пита́ния" },
-        { ru: "перераба́тывать / перерабо́тать", en: "to overwork / work overtime", extra: "Не перераба́тывай! (не + НСВ)" },
-        { ru: "отдыха́ть / отдохну́ть", en: "to rest / take a break", extra: "на́до хорошо́ отдохну́ть на выходны́х" },
-        { ru: "забо́титься / позабо́титься", en: "to take care of", extra: "о + Prepositional (забо́титься о здоро́вье)" }
+        { ru: "привыка́ть / привы́кнуть", grammar: "verb (impf./pf., I) · pf. past drops -ну-: привы́к, привы́кла, привы́кли · к + Dat.", en: "to get used to", extra: "к + Dat. OR + НСВ infinitive (привы́к встава́ть ра́но)" },
+        { ru: "броса́ть / бро́сить", grammar: "verb (impf. I / pf. II) · pf. бро́шу, бро́сишь (с→ш) · + impf. inf.", en: "to quit / give up (a habit)", extra: "+ НСВ infinitive ONLY (бро́сить кури́ть)" },
+        { ru: "перестава́ть / переста́ть", grammar: "verb (impf./pf., I) · impf. перестаю́ (-ва- drops); pf. переста́ну, -ешь · + impf. inf.", en: "to stop / cease doing", extra: "+ НСВ infinitive ONLY (переста́нь волнова́ться!)" },
+        { ru: "восстана́вливаться / восстанови́ться", grammar: "verb (impf. I / pf. II, refl.) · pf. восстановлю́сь, восстано́вишься (в→вл, mobile stress)", en: "to recover / recharge", extra: "Watch НСВ stress on -на́в-: восстана́вливаться!" },
+        { ru: "соблюда́ть режи́м", grammar: "verb phrase (impf., I) · соблюда́ю, -ешь (pf. соблюсти́ rare) + режи́м (m.)", en: "to stick to a routine / schedule", extra: "соблюда́ть режи́м сна и пита́ния" },
+        { ru: "перераба́тывать / перерабо́тать", grammar: "verb (impf./pf., I) · -а́тываю / -о́таю", en: "to overwork / work overtime", extra: "Не перераба́тывай! (не + НСВ)" },
+        { ru: "отдыха́ть / отдохну́ть", grammar: "verb (impf./pf., I) · pf. отдохну́, отдохнёшь (keeps -ну- in past: отдохну́л)", en: "to rest / take a break", extra: "на́до хорошо́ отдохну́ть на выходны́х" },
+        { ru: "забо́титься / позабо́титься", grammar: "verb (impf./pf., II, refl.) · забо́чусь, забо́тишься (т→ч) · о + Prep.", en: "to take care of", extra: "о + Prepositional (забо́титься о здоро́вье)" }
       ]
     },
     {
       title: "Fitness & Mental Wellbeing",
       items: [
-        { ru: "самочу́вствие", en: "state of wellbeing / how one feels", extra: "отли́чное / плохо́е самочу́вствие" },
-        { ru: "трениро́вка", en: "workout / training session", extra: "ходи́ть на трениро́вки; силова́я трениро́вка" },
-        { ru: "пробе́жка", en: "a jog / run", extra: "у́тренняя пробе́жка в па́рке" },
-        { ru: "растя́жка", en: "stretching", extra: "де́лать растя́жку по́сле бе́га" },
-        { ru: "нагру́зка", en: "workload / physical or mental strain", extra: "физи́ческая / эмоциона́льная нагру́зка" },
-        { ru: "иммуните́т", en: "immune system / immunity", extra: "укрепля́ть иммуните́т (strengthen immunity)" },
-        { ru: "трево́жность", en: "anxiety", extra: "высо́кий у́ровень трево́жности" },
-        { ru: "держа́ть себя́ в фо́рме", en: "to stay in shape", extra: "стара́юсь держа́ть себя́ в фо́рме (ты де́ржишь!)" }
+        { ru: "самочу́вствие", grammar: "noun (n., -ие decl., sg. only) · Prep. о самочу́вствии (-ии!)", en: "state of wellbeing / how one feels", extra: "отли́чное / плохо́е самочу́вствие" },
+        { ru: "трениро́вка", grammar: "noun (f., velar -к) · Gen. pl. трениро́вок (fleeting о); takes на + Acc./Prep.", en: "workout / training session", extra: "ходи́ть на трениро́вки; силова́я трениро́вка" },
+        { ru: "пробе́жка", grammar: "noun (f., velar -к) · Gen. pl. пробе́жек (fleeting е after ж)", en: "a jog / run", extra: "у́тренняя пробе́жка в па́рке" },
+        { ru: "растя́жка", grammar: "noun (f., velar -к) · Gen. pl. растя́жек (fleeting е after ж)", en: "stretching", extra: "де́лать растя́жку по́сле бе́га" },
+        { ru: "нагру́зка", grammar: "noun (f., velar -к) · Gen. pl. нагру́зок (fleeting о)", en: "workload / physical or mental strain", extra: "физи́ческая / эмоциона́льная нагру́зка" },
+        { ru: "иммуните́т", grammar: "noun (m., hard, usually sg.) · Gen. иммуните́та", en: "immune system / immunity", extra: "укрепля́ть иммуните́т (strengthen immunity)" },
+        { ru: "трево́жность", grammar: "noun (f., 3rd decl. -ь, sg. only) · Gen./Dat./Prep. трево́жности, Instr. трево́жностью", en: "anxiety", extra: "высо́кий у́ровень трево́жности" },
+        { ru: "держа́ть себя́ в фо́рме", grammar: "verb phrase (impf., II) · держу́, де́ржишь (mobile stress, II conj. despite -ать!) · фо́рма (f.)", en: "to stay in shape", extra: "стара́юсь держа́ть себя́ в фо́рме (ты де́ржишь!)" }
       ]
     }
   ],

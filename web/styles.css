@@ -319,31 +319,127 @@ h1, .serif {
   color: var(--ink-muted);
 }
 
-.nav-group-label {
+.nav-group-toggle {
+  width: 100%;
+  border: none;
+  background: transparent;
+  font-family: var(--font-sans);
   font-size: 11px;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: var(--ink-muted);
-  margin: 14px 8px 6px;
+  margin: 12px 0 4px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  cursor: pointer;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+
+.nav-group-toggle:hover {
+  background: var(--surface-alt);
+  color: var(--ink);
+}
+
+.nav-group-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.nav-group-chev {
+  font-size: 11px;
+  width: 12px;
+  display: inline-flex;
+  justify-content: center;
+}
+
+.nav-group-body {
+  display: flex;
+  flex-direction: column;
+}
+
+.nav-mod-badge {
+  font-size: 10.5px;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--surface-alt);
+  color: var(--ink-muted);
+  font-weight: 700;
+}
+
+.nav-mod-badge.ready {
+  background: var(--emerald-soft);
+  color: var(--emerald);
+}
+
+.nav-unit-block {
+  margin-bottom: 2px;
+}
+
+.nav-unit-row {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.nav-expand-btn {
+  width: 24px;
+  height: 32px;
+  border: none;
+  background: transparent;
+  color: var(--ink-muted);
+  border-radius: 6px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  flex-shrink: 0;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+
+.nav-expand-btn:hover {
+  background: var(--surface-alt);
+  color: var(--ink);
 }
 
 .nav-item {
   width: 100%;
+  min-width: 0;
   text-align: left;
   border: none;
   background: transparent;
   color: var(--ink);
-  padding: 9px 11px;
+  padding: 8px 9px;
   border-radius: var(--radius-sm);
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 500;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: 7px;
   transition: background 0.14s ease;
+}
+
+.nav-item-main {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+
+.nav-item-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .nav-item:hover {
@@ -361,9 +457,60 @@ h1, .serif {
   cursor: pointer;
 }
 
+/* Section completion status icons (sidebar + section cards) */
+.sec-status-icon {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 1.75px solid var(--border);
+  background: var(--surface);
+  color: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1;
+  flex-shrink: 0;
+  transition: all 0.15s ease;
+}
+
+.sec-status-icon.is-partial {
+  border-color: var(--cobalt);
+  background: var(--cobalt-soft);
+  color: var(--cobalt);
+}
+
+.sec-status-icon.is-done {
+  border-color: var(--emerald);
+  background: var(--emerald);
+  color: #fff;
+}
+
+.nav-sec-dots {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 10px 6px 35px;
+}
+
+.nav-sec-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border);
+  background: transparent;
+  transition: all 0.15s ease;
+}
+
+.nav-sec-dot.is-done {
+  border-color: var(--emerald);
+  background: var(--emerald);
+}
+
 .nav-sublist {
-  margin: 4px 0 8px 14px;
-  padding-left: 10px;
+  margin: 2px 0 8px 26px;
+  padding-left: 9px;
   border-left: 2px solid var(--border);
   display: flex;
   flex-direction: column;
@@ -373,10 +520,17 @@ h1, .serif {
 .nav-sublink {
   text-decoration: none;
   color: var(--ink-muted);
-  font-size: 13px;
-  padding: 4px 8px;
+  font-size: 12.5px;
+  padding: 5px 7px;
   border-radius: 6px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
   transition: all 0.14s ease;
+}
+
+.nav-sublink.is-done {
+  color: var(--ink);
 }
 
 .nav-sublink:hover {
@@ -551,6 +705,16 @@ h1, .serif {
   color: #fff;
 }
 
+.toc-link.is-completed {
+  border-color: var(--emerald);
+  background: var(--emerald-soft);
+}
+
+.toc-link.is-completed .toc-num {
+  background: var(--emerald);
+  color: #fff;
+}
+
 .toc-text {
   display: flex;
   flex-direction: column;
@@ -607,6 +771,16 @@ h1, .serif {
   background: var(--cobalt-soft);
 }
 
+.btn-completed {
+  background: var(--emerald-soft);
+  color: var(--emerald);
+  border-color: var(--emerald);
+}
+
+.btn-completed:hover {
+  filter: brightness(0.96);
+}
+
 .btn-sm {
   padding: 6px 11px;
   font-size: 13px;
@@ -641,6 +815,39 @@ h1, .serif {
   margin-bottom: 24px;
   box-shadow: var(--shadow-sm);
   scroll-margin-top: 82px;
+  transition: border-color 0.2s ease;
+}
+
+.section-card.is-completed {
+  border-color: var(--emerald);
+}
+
+.section-done-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--emerald);
+  background: var(--emerald-soft);
+  border: 1px solid var(--emerald);
+  padding: 3px 9px;
+  border-radius: 999px;
+  margin-left: 8px;
+  vertical-align: middle;
+}
+
+.section-done-pill[hidden] {
+  display: none;
+}
+
+.section-complete-bar {
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px dashed var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
 }
 
 .section-header {
@@ -833,6 +1040,44 @@ th {
 
 tr:last-child td {
   border-bottom: none;
+}
+
+/* Vocabulary Grammar & Morphological Traits */
+.vocab-gram {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.gram-pos {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.25;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.gram-noun { background: var(--cobalt-soft); color: var(--cobalt); }
+.gram-verb { background: var(--plum-soft); color: var(--plum); }
+.gram-adj { background: var(--emerald-soft); color: var(--emerald); }
+.gram-other { background: var(--ochre-soft); color: var(--ochre); }
+
+.gram-forms {
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: var(--ink-muted);
+}
+
+.fc-grammar {
+  margin: 8px 0;
+  display: flex;
+  justify-content: center;
+}
+
+.fc-grammar .vocab-gram {
+  align-items: center;
 }
 
 /* Slang Cards & Register Badges */
@@ -1769,8 +2014,12 @@ details.reveal-box summary {
     padding-bottom: 4px;
   }
   .mobile-stack-table td[data-label="Russian"]::before,
+  .mobile-stack-table td[data-label="Grammar"]::before,
   .mobile-stack-table td[data-label="Audio"]::before {
     content: none;
+  }
+  .mobile-stack-table td[data-label="Grammar"] {
+    padding: 2px 0 6px;
   }
   .mobile-stack-table td[data-label="Audio"] {
     padding-top: 6px;
@@ -1801,6 +2050,15 @@ details.reveal-box summary {
     justify-content: center;
     width: 100%;
   }
+  .section-complete-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .section-complete-btn {
+    justify-content: center;
+    width: 100%;
+    min-height: 42px;
+  }
   .toast {
     left: 14px;
     right: 14px;
@@ -1811,7 +2069,7 @@ details.reveal-box summary {
 
 /* Print / PDF */
 @media print {
-  .topbar, .sidebar, .modal-overlay, .speak-btn, .hero-actions, .filter-bar, .cyrillic-pad, .blank-actions, .timer-box button, .toast {
+  .topbar, .sidebar, .modal-overlay, .section-complete-bar, .speak-btn, .hero-actions, .filter-bar, .cyrillic-pad, .blank-actions, .timer-box button, .toast {
     display: none !important;
   }
   .workspace { display: block; }

@@ -158,40 +158,40 @@ window.TEXTBOOK_DATA.units.push({
     {
       title: "Prefixed Motion Verbs II (On Foot & By Transport)",
       items: [
-        { ru: "переходи́ть / перейти́ (переезжа́ть / перее́хать)", en: "to cross (street/river); перее́хать = to move house/relocate", extra: "че́рез + Acc. or direct Acc." },
-        { ru: "проходи́ть / пройти́ (проезжа́ть / прое́хать)", en: "to pass by, go through, cover a distance, or miss a stop", extra: "ми́мо + Gen. / че́рез + Acc. / Acc." },
-        { ru: "доходи́ть / дойти́ (доезжа́ть / дое́хать)", en: "to reach / get as far as a destination", extra: "до + Gen. (дое́хали до посёлка)" },
-        { ru: "подходи́ть / подойти́ (подъезжа́ть / подъе́хать)", en: "to walk / drive up to, approach; to suit/fit", extra: "к + Dat. (подошёл к проводнику́)" },
-        { ru: "отходи́ть / отойти́ (отъезжа́ть / отъе́хать)", en: "to step away / pull away from (platform, curb)", extra: "от + Gen. (отходи́л от перро́на)" },
-        { ru: "обходи́ть / обойти́ (объезжа́ть / объе́хать)", en: "to walk / drive around, bypass, tour all of", extra: "direct Acc. (объе́хать про́бку)" },
-        { ru: "добира́ться / добра́ться", en: "to make one's way to / finally reach (focus on effort)", extra: "до + Gen. (добрали́сь до турба́зы)" },
-        { ru: "выска́кивать / вы́скочить", en: "to hop / jump out quickly", extra: "из + Gen. / на + Prep. (вы́скочить из по́езда)" }
+        { ru: "переходи́ть / перейти́ (переезжа́ть / перее́хать)", grammar: "verbs (impf. II/I / pf. I) · перехожу́ / перейду́ (past перешёл, перешла́); перее́ду", en: "to cross (street/river); перее́хать = to move house/relocate", extra: "че́рез + Acc. or direct Acc." },
+        { ru: "проходи́ть / пройти́ (проезжа́ть / прое́хать)", grammar: "verbs (impf. II/I / pf. I) · прохожу́ / пройду́ (past прошёл, прошла́); прое́ду", en: "to pass by, go through, cover a distance, or miss a stop", extra: "ми́мо + Gen. / че́рез + Acc. / Acc." },
+        { ru: "доходи́ть / дойти́ (доезжа́ть / дое́хать)", grammar: "verbs (impf. II/I / pf. I) · дохожу́ / дойду́ (past дошёл, дошла́); дое́ду · до + Gen.", en: "to reach / get as far as a destination", extra: "до + Gen. (дое́хали до посёлка)" },
+        { ru: "подходи́ть / подойти́ (подъезжа́ть / подъе́хать)", grammar: "verbs (impf. II/I / pf. I) · подхожу́ / подойду́ (past подошёл); подъе́ду (hard sign ъ) · к + Dat.", en: "to walk / drive up to, approach; to suit/fit", extra: "к + Dat. (подошёл к проводнику́)" },
+        { ru: "отходи́ть / отойти́ (отъезжа́ть / отъе́хать)", grammar: "verbs (impf. II/I / pf. I) · отхожу́ / отойду́ (past отошёл); отъе́ду (hard sign ъ) · от + Gen.", en: "to step away / pull away from (platform, curb)", extra: "от + Gen. (отходи́л от перро́на)" },
+        { ru: "обходи́ть / обойти́ (объезжа́ть / объе́хать)", grammar: "verbs (impf. II/I / pf. I) · обхожу́ / обойду́ (past обошёл); объе́ду (hard sign ъ) · + Acc.", en: "to walk / drive around, bypass, tour all of", extra: "direct Acc. (объе́хать про́бку)" },
+        { ru: "добира́ться / добра́ться", grammar: "verb (impf./pf., I, refl.) · pf. доберу́сь, доберёшься; past добра́лся, добрала́сь · до + Gen.", en: "to make one's way to / finally reach (focus on effort)", extra: "до + Gen. (добрали́сь до турба́зы)" },
+        { ru: "выска́кивать / вы́скочить", grammar: "verb (impf. I / pf. II) · pf. вы́скочу, вы́скочишь (stress fixed on вы́-)", en: "to hop / jump out quickly", extra: "из + Gen. / на + Prep. (вы́скочить из по́езда)" }
       ]
     },
     {
       title: "Transitive Motion Verbs & High-Frequency Prefixes",
       items: [
-        { ru: "нести́ / носи́ть", en: "to carry on foot (uni- vs. multidirectional)", extra: "нёс, несла́, несли́ (also носи́ть = wear)" },
-        { ru: "везти́ / вози́ть", en: "to transport / haul by vehicle", extra: "вёз, везла́, везли́ (in a train, car, plane)" },
-        { ru: "вести́ / води́ть", en: "to lead / guide (someone); to drive (a vehicle)", extra: "вёл, вела́, вели́ (вести́ / води́ть маши́ну)" },
-        { ru: "приноси́ть / принести́", en: "to bring (on foot / by hand)", extra: "принесла́ чай (stress on final -а́!)" },
-        { ru: "привози́ть / привезти́", en: "to bring (by transport, e.g., from a trip)", extra: "привёз сувени́ры из Каре́лии" },
-        { ru: "отвози́ть / отвезти́ (довезти́)", en: "to drive / drop someone or something off", extra: "отвезти́ в аэропо́рт / довезти́ до посёлка" },
-        { ru: "переводи́ть / перевести́", en: "to lead across; to translate; to transfer money", extra: "перевести́ де́ньги на ка́рту" },
-        { ru: "проводи́ть / провести́", en: "to spend (time); to escort; to conduct", extra: "отли́чно провести́ выходны́е" }
+        { ru: "нести́ / носи́ть", grammar: "motion verb pair (both impf.; I / II) · несу́ (past нёс, несла́) / ношу́, но́сишь (с→ш)", en: "to carry on foot (uni- vs. multidirectional)", extra: "нёс, несла́, несли́ (also носи́ть = wear)" },
+        { ru: "везти́ / вози́ть", grammar: "motion verb pair (both impf.; I / II) · везу́ (past вёз, везла́) / вожу́, во́зишь (з→ж)", en: "to transport / haul by vehicle", extra: "вёз, везла́, везли́ (in a train, car, plane)" },
+        { ru: "вести́ / води́ть", grammar: "motion verb pair (both impf.; I / II) · веду́ (past вёл, вела́) / вожу́, во́дишь (д→ж)", en: "to lead / guide (someone); to drive (a vehicle)", extra: "вёл, вела́, вели́ (вести́ / води́ть маши́ну)" },
+        { ru: "приноси́ть / принести́", grammar: "verb (impf. II / pf. I) · приношу́, прино́сишь / принесу́ (past принёс, принесла́)", en: "to bring (on foot / by hand)", extra: "принесла́ чай (stress on final -а́!)" },
+        { ru: "привози́ть / привезти́", grammar: "verb (impf. II / pf. I) · привожу́, приво́зишь / привезу́ (past привёз, привезла́)", en: "to bring (by transport, e.g., from a trip)", extra: "привёз сувени́ры из Каре́лии" },
+        { ru: "отвози́ть / отвезти́ (довезти́)", grammar: "verb (impf. II / pf. I) · отвожу́ / отвезу́ (past отвёз, отвезла́)", en: "to drive / drop someone or something off", extra: "отвезти́ в аэропо́рт / довезти́ до посёлка" },
+        { ru: "переводи́ть / перевести́", grammar: "verb (impf. II / pf. I) · перевожу́, перево́дишь / переведу́ (past перевёл, перевела́)", en: "to lead across; to translate; to transfer money", extra: "перевести́ де́ньги на ка́рту" },
+        { ru: "проводи́ть / провести́", grammar: "verb (impf. II / pf. I) · провожу́, прово́дишь / проведу́ (past провёл, провела́)", en: "to spend (time); to escort; to conduct", extra: "отли́чно провести́ выходны́е" }
       ]
     },
     {
       title: "Travel Logistics, Rail & Incidents",
       items: [
-        { ru: "плацка́рт / купе́", en: "open-plan sleeper car / 4-berth closed compartment", extra: "в плацка́рте / в купе́ (indeclinable)" },
-        { ru: "проводни́к / проводни́ца", en: "train car attendant (m. / f.)", extra: "попроси́ть чай у проводника́" },
-        { ru: "перро́н / платфо́рма", en: "train platform", extra: "по́езд отхо́дит от перро́на / от тре́тьей платфо́рмы" },
-        { ru: "стыко́вка / переса́дка", en: "flight connection / train or transit transfer", extra: "коро́ткая стыко́вка; с переса́дкой" },
-        { ru: "бронь (f.) / брони́ровать", en: "reservation / to book", extra: "отмени́ть бронь (Gen. бро́ни)" },
-        { ru: "допла́та / возвра́т", en: "extra surcharge / refund", extra: "без допла́ты; офо́рмить возвра́т" },
-        { ru: "турба́за / гостево́й дом", en: "recreation lodge / guesthouse", extra: "останови́ться на турба́зе" },
-        { ru: "рюкза́к / спа́льник", en: "backpack / sleeping bag", extra: "нести́ тяжёлый рюкза́к (Gen. рюкзака́)" }
+        { ru: "плацка́рт / купе́", grammar: "nouns (m. / n., indecl.) · плацка́рт (hard m.); купе́ (n., indeclinable!)", en: "open-plan sleeper car / 4-berth closed compartment", extra: "в плацка́рте / в купе́ (indeclinable)" },
+        { ru: "проводни́к / проводни́ца", grammar: "nouns (m. / f., anim.) · m. end-stressed: проводника́, pl. проводники́; f. Gen. pl. проводни́ц", en: "train car attendant (m. / f.)", extra: "попроси́ть чай у проводника́" },
+        { ru: "перро́н / платфо́рма", grammar: "nouns (m. / f., hard) · перро́н (m., на перро́не); платфо́рма (f., на платфо́рме)", en: "train platform", extra: "по́езд отхо́дит от перро́на / от тре́тьей платфо́рмы" },
+        { ru: "стыко́вка / переса́дка", grammar: "nouns (f., velar -к) · fleeting о in Gen. pl.: стыко́вок, переса́док", en: "flight connection / train or transit transfer", extra: "коро́ткая стыко́вка; с переса́дкой" },
+        { ru: "бронь (f.) / брони́ровать", grammar: "noun (f., 3rd decl. -ь: Gen./Prep. бро́ни, Instr. бро́нью) + verb (impf. I, -ую: брони́рую)", en: "reservation / to book", extra: "отмени́ть бронь (Gen. бро́ни)" },
+        { ru: "допла́та / возвра́т", grammar: "nouns (f. / m., hard) · допла́та (f., Gen. допла́ты); возвра́т (m., Gen. возвра́та)", en: "extra surcharge / refund", extra: "без допла́ты; офо́рмить возвра́т" },
+        { ru: "турба́за / гостево́й дом", grammar: "nouns (f. / m.) · турба́за (f., на турба́зе); дом (m., irreg. pl. дома́!)", en: "recreation lodge / guesthouse", extra: "останови́ться на турба́зе" },
+        { ru: "рюкза́к / спа́льник", grammar: "nouns (m., velar -к) · рюкза́к (end-stressed: рюкзака́, рюкзаки́); спа́льник (stem-stressed)", en: "backpack / sleeping bag", extra: "нести́ тяжёлый рюкза́к (Gen. рюкзака́)" }
       ]
     }
   ],

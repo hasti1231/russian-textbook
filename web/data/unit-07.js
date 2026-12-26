@@ -158,40 +158,40 @@ window.TEXTBOOK_DATA.units.push({
     {
       title: "Careers, Hiring & Workplace",
       items: [
-        { ru: "собесе́дование", en: "job interview", extra: "пройти́ собесе́дование (pass an interview)" },
-        { ru: "резюме́", en: "résumé / CV (indecl. n.)", extra: "отпра́вить резюме́ (never changes endings!)" },
-        { ru: "испыта́тельный срок", en: "probation / trial period", extra: "обы́чно дли́тся три ме́сяца" },
-        { ru: "повыше́ние", en: "promotion / raise", extra: "получи́ть повыше́ние (по слу́жбе / зарпла́ты)" },
-        { ru: "стажиро́вка", en: "internship", extra: "пройти́ стажиро́вку в кру́пной компа́нии" },
-        { ru: "руководи́тель", en: "manager / supervisor / lead", extra: "Watch stress: руководи́тель (NEVER ру́ководитель!)" },
-        { ru: "догово́р", en: "contract / agreement", extra: "трудово́й догово́р (stress ALWAYS on -во́р!)" },
-        { ru: "вака́нсия", en: "job opening / vacancy", extra: "откли́кнуться на вака́нсию" },
-        { ru: "зарпла́тная ви́лка", en: "salary range / band", extra: "ви́лка от 150 до 200 ты́сяч" }
+        { ru: "собесе́дование", grammar: "noun (n., -ие decl.) · Prep. на собесе́довании (-ии!), Gen. pl. собесе́дований", en: "job interview", extra: "пройти́ собесе́дование (pass an interview)" },
+        { ru: "резюме́", grammar: "noun (n., indecl.) · never changes endings across cases or numbers", en: "résumé / CV (indecl. n.)", extra: "отпра́вить резюме́ (never changes endings!)" },
+        { ru: "испыта́тельный срок", grammar: "noun phrase (m.) · испыта́тельный (adj.) + срок (m., velar -к, pl. сро́ки)", en: "probation / trial period", extra: "обы́чно дли́тся три ме́сяца" },
+        { ru: "повыше́ние", grammar: "noun (n., -ие decl.) · Prep. о повыше́нии (-ии!), Gen. pl. повыше́ний", en: "promotion / raise", extra: "получи́ть повыше́ние (по слу́жбе / зарпла́ты)" },
+        { ru: "стажиро́вка", grammar: "noun (f., velar -к) · Gen. pl. стажиро́вок (fleeting о)", en: "internship", extra: "пройти́ стажиро́вку в кру́пной компа́нии" },
+        { ru: "руководи́тель", grammar: "noun (m., anim., soft -ь) · Gen. руководи́теля, pl. руководи́тели, Gen. pl. -ей", en: "manager / supervisor / lead", extra: "Watch stress: руководи́тель (NEVER ру́ководитель!)" },
+        { ru: "догово́р", grammar: "noun (m., hard) · fixed stress on -во́р; standard pl. догово́ры, Gen. pl. догово́ров", en: "contract / agreement", extra: "трудово́й догово́р (stress ALWAYS on -во́р!)" },
+        { ru: "вака́нсия", grammar: "noun (f., -ия decl.) · Dat./Prep. вака́нсии (-ии!), Gen. pl. вака́нсий", en: "job opening / vacancy", extra: "откли́кнуться на вака́нсию" },
+        { ru: "зарпла́тная ви́лка", grammar: "noun phrase (f.) · ви́лка (f., Gen. pl. ви́лок, fleeting о)", en: "salary range / band", extra: "ви́лка от 150 до 200 ты́сяч" }
       ]
     },
     {
       title: "Finance & Money Verbs (Aspect Pairs)",
       items: [
-        { ru: "зараба́тывать / зарабо́тать", en: "to earn (money)", extra: "зараба́тывать на жизнь / на кварти́ру" },
-        { ru: "тра́тить / потра́тить", en: "to spend (money / time)", extra: "тра́тить + Acc. на + Acc." },
-        { ru: "копи́ть / накопи́ть", en: "to save up (for something)", extra: "коплю́, ко́пишь · копи́ть на о́тпуск" },
-        { ru: "эконо́мить / сэконо́мить", en: "to economize / save / cut costs", extra: "Stress on -но́-! эконо́мить на + Prep." },
-        { ru: "догова́риваться / договори́ться", en: "to negotiate / agree on terms", extra: "договори́ться о зарпла́те (о + Prep.)" },
-        { ru: "откла́дывать / отложи́ть", en: "to set aside (savings)", extra: "откла́дывать часть зарпла́ты ка́ждый ме́сяц" },
-        { ru: "опла́чивать / оплати́ть", en: "to pay for (a bill, ticket, service)", extra: "Direct Accusative! оплати́ть счёт (NO «за»!)" },
-        { ru: "озву́чивать / озву́чить", en: "to state aloud / name (a figure)", extra: "озву́чить свои́ ожида́ния по зарпла́те" }
+        { ru: "зараба́тывать / зарабо́тать", grammar: "verb (impf./pf., I) · -а́тываю / -о́таю", en: "to earn (money)", extra: "зараба́тывать на жизнь / на кварти́ру" },
+        { ru: "тра́тить / потра́тить", grammar: "verb (impf./pf., II) · тра́чу, тра́тишь (т→ч) · + Acc. на + Acc.", en: "to spend (money / time)", extra: "тра́тить + Acc. на + Acc." },
+        { ru: "копи́ть / накопи́ть", grammar: "verb (impf./pf., II) · коплю́, ко́пишь (п→пл, mobile stress)", en: "to save up (for something)", extra: "коплю́, ко́пишь · копи́ть на о́тпуск" },
+        { ru: "эконо́мить / сэконо́мить", grammar: "verb (impf./pf., II) · эконо́млю, эконо́мишь (м→мл) · на + Prep.", en: "to economize / save / cut costs", extra: "Stress on -но́-! эконо́мить на + Prep." },
+        { ru: "догова́риваться / договори́ться", grammar: "verb (impf. I / pf. II, refl.) · pf. договорю́сь, договори́шься · о + Prep., с + Instr.", en: "to negotiate / agree on terms", extra: "договори́ться о зарпла́те (о + Prep.)" },
+        { ru: "откла́дывать / отложи́ть", grammar: "verb (impf. I / pf. II) · pf. отложу́, отло́жишь (mobile stress)", en: "to set aside (savings)", extra: "откла́дывать часть зарпла́ты ка́ждый ме́сяц" },
+        { ru: "опла́чивать / оплати́ть", grammar: "verb (impf. I / pf. II) · pf. оплачу́, опла́тишь (т→ч, mobile stress) · + direct Acc.", en: "to pay for (a bill, ticket, service)", extra: "Direct Accusative! оплати́ть счёт (NO «за»!)" },
+        { ru: "озву́чивать / озву́чить", grammar: "verb (impf. I / pf. II) · pf. озву́чу, озву́чишь", en: "to state aloud / name (a figure)", extra: "озву́чить свои́ ожида́ния по зарпла́те" }
       ]
     },
     {
       title: "Instrumental Career Verbs & Roles",
       items: [
-        { ru: "занима́ться / заня́ться", en: "to work in / be engaged in / handle", extra: "+ Instrumental: занима́ться анали́тикой" },
-        { ru: "управля́ть (НСВ)", en: "to manage / lead / run", extra: "+ Instrumental: управля́ть кома́ндой / прое́ктом" },
-        { ru: "владе́ть (НСВ)", en: "to know fluently / master / own", extra: "+ Instrumental: владе́ть языко́м / инструме́нтами" },
-        { ru: "горди́ться (НСВ)", en: "to be proud of", extra: "+ Instrumental: горди́ться свои́ми результа́тами" },
-        { ru: "станови́ться / стать", en: "to become", extra: "+ Instrumental: стать руководи́телем / тимли́дом" },
-        { ru: "явля́ться (НСВ)", en: "to be / constitute (formal)", extra: "+ Instrumental: явля́ться ча́стью кома́нды" },
-        { ru: "ока́зываться / оказа́ться", en: "to turn out to be", extra: "+ Instrumental: оказа́ться си́льным специали́стом" }
+        { ru: "занима́ться / заня́ться", grammar: "verb (impf./pf., I, refl.) · pf. займу́сь, займёшься; past заня́лся, заняла́сь · + Instr.", en: "to work in / be engaged in / handle", extra: "+ Instrumental: занима́ться анали́тикой" },
+        { ru: "управля́ть (НСВ)", grammar: "verb (impf. only, I) · управля́ю, -ешь · + Instr.", en: "to manage / lead / run", extra: "+ Instrumental: управля́ть кома́ндой / прое́ктом" },
+        { ru: "владе́ть (НСВ)", grammar: "verb (impf. only, I) · владе́ю, -ешь · + Instr.", en: "to know fluently / master / own", extra: "+ Instrumental: владе́ть языко́м / инструме́нтами" },
+        { ru: "горди́ться (НСВ)", grammar: "verb (impf. only, II, refl.) · горжу́сь, горди́шься (д→ж) · + Instr.", en: "to be proud of", extra: "+ Instrumental: горди́ться свои́ми результа́тами" },
+        { ru: "станови́ться / стать", grammar: "verb (impf. II / pf. I) · становлю́сь, стано́вишься (в→вл) / ста́ну, ста́нешь · + Instr.", en: "to become", extra: "+ Instrumental: стать руководи́телем / тимли́дом" },
+        { ru: "явля́ться (НСВ)", grammar: "verb (impf. only, I, refl.) · явля́юсь, -ешься (formal) · + Instr.", en: "to be / constitute (formal)", extra: "+ Instrumental: явля́ться ча́стью кома́нды" },
+        { ru: "ока́зываться / оказа́ться", grammar: "verb (impf./pf., I, refl.) · pf. окажу́сь, ока́жешься (з→ж, mobile stress) · + Instr.", en: "to turn out to be", extra: "+ Instrumental: оказа́ться си́льным специали́стом" }
       ]
     }
   ],

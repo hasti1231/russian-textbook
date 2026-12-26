@@ -150,40 +150,40 @@ window.TEXTBOOK_DATA.units.push({
     {
       title: "Personality Traits & Social Style",
       items: [
-        { ru: "откры́тый", en: "open, approachable", extra: "откры́тый челове́к" },
-        { ru: "общи́тельный", en: "sociable, outgoing", extra: "о́чень общи́тельная де́вушка" },
-        { ru: "за́мкнутый", en: "reserved, closed-off", extra: "Watch stress on first syllable (за́-)" },
-        { ru: "надёжный", en: "reliable, dependable", extra: "надёжный друг / колле́га" },
-        { ru: "упря́мый", en: "stubborn", extra: "он ужа́сно упря́мый" },
-        { ru: "ирони́чный", en: "ironic, wry", extra: "ирони́чный ю́мор" },
-        { ru: "лёгкий на подъём", en: "spontaneous, always up for plans", extra: "Idiom: lit. 'easy to lift up'" },
-        { ru: "чу́вство ю́мора", en: "sense of humor", extra: "отли́чное чу́вство ю́мора" },
-        { ru: "па́фос", en: "pretentiousness / airs", extra: "просто́й челове́к, без па́фоса" }
+        { ru: "откры́тый", grammar: "adj. (hard) · short: откры́т, -а, -о, -ы", en: "open, approachable", extra: "откры́тый челове́к" },
+        { ru: "общи́тельный", grammar: "adj. (hard) · short: общи́телен (fleeting е), -льна, -льно, -льны", en: "sociable, outgoing", extra: "о́чень общи́тельная де́вушка" },
+        { ru: "за́мкнутый", grammar: "adj. (hard) · fixed stem stress (за́-); short: за́мкнут, -а, -о, -ы", en: "reserved, closed-off", extra: "Watch stress on first syllable (за́-)" },
+        { ru: "надёжный", grammar: "adj. (hard) · short: надёжен (fleeting е), -жна, -жно, -жны", en: "reliable, dependable", extra: "надёжный друг / колле́га" },
+        { ru: "упря́мый", grammar: "adj. (hard) · short: упря́м, -а, -о, -ы", en: "stubborn", extra: "он ужа́сно упря́мый" },
+        { ru: "ирони́чный", grammar: "adj. (hard) · short: ирони́чен (fleeting е), -чна, -чно, -чны", en: "ironic, wry", extra: "ирони́чный ю́мор" },
+        { ru: "лёгкий на подъём", grammar: "adj. idiom · лёгкий (velar -к; comp. ле́гче); подъём (m.)", en: "spontaneous, always up for plans", extra: "Idiom: lit. 'easy to lift up'" },
+        { ru: "чу́вство ю́мора", grammar: "noun phrase · чу́вство (n., Gen. pl. чувств) + ю́мор (m., Gen. ю́мора)", en: "sense of humor", extra: "отли́чное чу́вство ю́мора" },
+        { ru: "па́фос", grammar: "noun (m., uncount.) · hard decl., Gen. па́фоса", en: "pretentiousness / airs", extra: "просто́й челове́к, без па́фоса" }
       ]
     },
     {
       title: "Social Verbs (Aspect Pairs + Case Government)",
       items: [
-        { ru: "знако́миться / познако́миться", en: "to meet / get acquainted with", extra: "с + Instrumental" },
-        { ru: "обща́ться / пообща́ться", en: "to chat / socialize / communicate", extra: "с + Instrumental" },
-        { ru: "ла́дить / пола́дить", en: "to get along with", extra: "с + Instrumental (stress on ла́-!)" },
-        { ru: "дружи́ть / подружи́ться", en: "to be friends / become friends", extra: "с + Instrumental" },
-        { ru: "встреча́ться / встре́титься", en: "to meet up / to date", extra: "с + Instrumental" },
-        { ru: "перепи́сываться", en: "to text / message back & forth (НСВ)", extra: "с + Instrumental" },
-        { ru: "находи́ть / найти́ о́бщий язы́к", en: "to find common ground / click", extra: "с + Instrumental" },
-        { ru: "производи́ть / произвести́ впечатле́ние", en: "to make an impression on", extra: "на + Accusative" }
+        { ru: "знако́миться / познако́миться", grammar: "verb (impf./pf., II, refl.) · -млюсь, -мишься (м→мл) · с + Instr.", en: "to meet / get acquainted with", extra: "с + Instrumental" },
+        { ru: "обща́ться / пообща́ться", grammar: "verb (impf./pf., I, refl.) · -а́юсь, -а́ешься · с + Instr.", en: "to chat / socialize / communicate", extra: "с + Instrumental" },
+        { ru: "ла́дить / пола́дить", grammar: "verb (impf./pf., II) · ла́жу, ла́дишь (д→ж) · с + Instr.", en: "to get along with", extra: "с + Instrumental (stress on ла́-!)" },
+        { ru: "дружи́ть / подружи́ться", grammar: "verb (impf./pf., II) · дружу́, дру́жишь (mobile stress) · с + Instr.", en: "to be friends / become friends", extra: "с + Instrumental" },
+        { ru: "встреча́ться / встре́титься", grammar: "verb (impf. I / pf. II, refl.) · pf. встре́чусь, встре́тишься (т→ч) · с + Instr.", en: "to meet up / to date", extra: "с + Instrumental" },
+        { ru: "перепи́сываться", grammar: "verb (impf. only, I, refl.) · перепи́сываюсь, -ешься · с + Instr.", en: "to text / message back & forth (НСВ)", extra: "с + Instrumental" },
+        { ru: "находи́ть / найти́ о́бщий язы́к", grammar: "verb phrase (impf. II / pf. I) · pf. найду́; past нашёл, нашла́ · язы́к (m., end-stressed: языка́)", en: "to find common ground / click", extra: "с + Instrumental" },
+        { ru: "производи́ть / произвести́ впечатле́ние", grammar: "verb phrase (impf. II / pf. I) · pf. произведу́; past произвёл, произвела́ · впечатле́ние (n., -ие)", en: "to make an impression on", extra: "на + Accusative" }
       ]
     },
     {
       title: "Conversational Glue (Дискурси́вные ма́ркеры)",
       items: [
-        { ru: "коро́че", en: "long story short / basically", extra: "Коро́че, мы проболта́ли три часа́." },
-        { ru: "в це́лом", en: "overall / on the whole", extra: "В це́лом мне но́вая рабо́та нра́вится." },
-        { ru: "е́сли че́стно", en: "to be honest", extra: "Е́сли че́стно, я не люблю́ шу́мные ба́ры." },
-        { ru: "кста́ти", en: "by the way", extra: "Кста́ти, ты зна́ешь его́ подру́гу?" },
-        { ru: "а то", en: "otherwise / or else", extra: "Пошли́ скоре́е, а то опозда́ем!" },
-        { ru: "заодно́", en: "while we're at it / at the same time", extra: "Зайду́ в магази́н и заодно́ куплю́ ко́фе." },
-        { ru: "на са́мом де́ле", en: "actually / in reality", extra: "На са́мом де́ле он о́чень до́брый." }
+        { ru: "коро́че", grammar: "discourse marker (invar.) · comp. of коро́ткий (used parenthetically)", en: "long story short / basically", extra: "Коро́че, мы проболта́ли три часа́." },
+        { ru: "в це́лом", grammar: "adv. phrase (invar.) · Prep. n. of це́лый", en: "overall / on the whole", extra: "В це́лом мне но́вая рабо́та нра́вится." },
+        { ru: "е́сли че́стно", grammar: "parenthetical phrase (invar.) · takes a comma after it", en: "to be honest", extra: "Е́сли че́стно, я не люблю́ шу́мные ба́ры." },
+        { ru: "кста́ти", grammar: "adv. / discourse marker (invar.) · set off by commas", en: "by the way", extra: "Кста́ти, ты зна́ешь его́ подру́гу?" },
+        { ru: "а то", grammar: "conj. (invar.) · colloquial; links warning + consequence", en: "otherwise / or else", extra: "Пошли́ скоре́е, а то опозда́ем!" },
+        { ru: "заодно́", grammar: "adv. (invar.) · fixed final stress (-но́)", en: "while we're at it / at the same time", extra: "Зайду́ в магази́н и заодно́ куплю́ ко́фе." },
+        { ru: "на са́мом де́ле", grammar: "adv. phrase (invar.) · де́ло (n., Prep. о де́ле, pl. дела́)", en: "actually / in reality", extra: "На са́мом де́ле он о́чень до́брый." }
       ]
     }
   ],

@@ -158,41 +158,41 @@ window.TEXTBOOK_DATA.units.push({
     {
       title: "Apartment & Housing Terms",
       items: [
-        { ru: "аре́нда", en: "rent / lease", extra: "плати́ть за аре́нду / догово́р аре́нды" },
-        { ru: "зало́г", en: "security deposit", extra: "без зало́га / разби́ть зало́г на два ме́сяца" },
-        { ru: "хозя́ин / хозя́йка", en: "landlord / landlady (owner)", extra: "Plural: хозя́ева (Gen. pl. хозя́ев)" },
-        { ru: "подъе́зд", en: "apartment building entrance / stairwell", extra: "чи́стый подъе́зд (in St. Petersburg: пара́дная)" },
-        { ru: "сану́зел (с/у)", en: "bathroom & toilet unit", extra: "совмещённый (combined) / разде́льный (separate)" },
-        { ru: "счётчик", en: "utility meter", extra: "плати́ть по счётчикам (воды́ / све́та)" },
-        { ru: "санте́хник", en: "plumber", extra: "вы́звать санте́хника" },
-        { ru: "двор", en: "courtyard / apartment yard", extra: "ти́хий зелёный двор · во дворе́" },
-        { ru: "жило́й ко́мплекс (ЖК)", en: "residential apartment complex", extra: "кварти́ра в но́вом ЖК" }
+        { ru: "аре́нда", grammar: "noun (f., hard) · usually sg.; Gen. аре́нды", en: "rent / lease", extra: "плати́ть за аре́нду / догово́р аре́нды" },
+        { ru: "зало́г", grammar: "noun (m., velar -г) · Gen. зало́га, pl. зало́ги (-и after г)", en: "security deposit", extra: "без зало́га / разби́ть зало́г на два ме́сяца" },
+        { ru: "хозя́ин / хозя́йка", grammar: "nouns (m. / f., anim.) · irreg. m. pl. хозя́ева, Gen. pl. хозя́ев; f. Gen. pl. хозя́ек", en: "landlord / landlady (owner)", extra: "Plural: хозя́ева (Gen. pl. хозя́ев)" },
+        { ru: "подъе́зд", grammar: "noun (m., hard) · Gen. подъе́зда, pl. подъе́зды", en: "apartment building entrance / stairwell", extra: "чи́стый подъе́зд (in St. Petersburg: пара́дная)" },
+        { ru: "сану́зел (с/у)", grammar: "noun (m., fleeting е) · Gen. санузла́, Prep. в санузле́, pl. санузлы́", en: "bathroom & toilet unit", extra: "совмещённый (combined) / разде́льный (separate)" },
+        { ru: "счётчик", grammar: "noun (m., velar -к) · Gen. счётчика, pl. счётчики", en: "utility meter", extra: "плати́ть по счётчикам (воды́ / све́та)" },
+        { ru: "санте́хник", grammar: "noun (m., anim., velar -к) · Acc. = Gen. санте́хника, pl. санте́хники", en: "plumber", extra: "вы́звать санте́хника" },
+        { ru: "двор", grammar: "noun (m., end-stressed) · Gen. двора́, Prep. во дворе́, pl. дворы́", en: "courtyard / apartment yard", extra: "ти́хий зелёный двор · во дворе́" },
+        { ru: "жило́й ко́мплекс (ЖК)", grammar: "noun phrase (m.) · жило́й (end-stressed adj.) + ко́мплекс (m.); abbr. ЖК indecl.", en: "residential apartment complex", extra: "кварти́ра в но́вом ЖК" }
       ]
     },
     {
       title: "Everyday Chores & Housing Verbs (Aspect Pairs)",
       items: [
-        { ru: "снима́ть / снять", en: "to rent (as a tenant)", extra: "сниму́, сни́мешь · past: снял, сняла́!" },
-        { ru: "сдава́ть / сдать", en: "to rent out (as a landlord)", extra: "сдам, сдашь · past: сдал, сдала́!" },
-        { ru: "переезжа́ть / перее́хать", en: "to move / relocate", extra: "перее́хать в но́вую кварти́ру" },
-        { ru: "убира́ться / убра́ться", en: "to clean up / tidy up", extra: "убира́ться до́ма · past: убра́лся, убрала́сь" },
-        { ru: "чини́ть / почини́ть", en: "to fix / repair", extra: "Watch stress shift: починю́, но почи́нишь, почи́нит!" },
-        { ru: "плати́ть / заплати́ть", en: "to pay (for)", extra: "за + Accusative · плачу́, пла́тишь" },
-        { ru: "включа́ть / включи́ть", en: "to turn on / switch on", extra: "Watch stress: включу́, включи́шь, включи́т!" },
-        { ru: "выключа́ть / вы́ключить", en: "to turn off / switch off", extra: "Prefix вы́- is always stressed in СВ!" },
-        { ru: "протека́ть / проте́чь", en: "to leak", extra: "кран протека́ет · труба́ протекла́ / потекла́" }
+        { ru: "снима́ть / снять", grammar: "verb (impf./pf., I) · pf. сниму́, сни́мешь; past снял, сняла́, сня́ли", en: "to rent (as a tenant)", extra: "сниму́, сни́мешь · past: снял, сняла́!" },
+        { ru: "сдава́ть / сдать", grammar: "verb (impf. I / pf. irreg.) · impf. сдаю́ (-ва- drops); pf. сдам, сдашь, сдаду́т; past сдал, сдала́", en: "to rent out (as a landlord)", extra: "сдам, сдашь · past: сдал, сдала́!" },
+        { ru: "переезжа́ть / перее́хать", grammar: "verb (impf./pf., I) · pf. перее́ду, перее́дешь (irreg. stem)", en: "to move / relocate", extra: "перее́хать в но́вую кварти́ру" },
+        { ru: "убира́ться / убра́ться", grammar: "verb (impf./pf., I, refl.) · pf. уберу́сь, уберёшься; past убра́лся, убрала́сь", en: "to clean up / tidy up", extra: "убира́ться до́ма · past: убра́лся, убрала́сь" },
+        { ru: "чини́ть / почини́ть", grammar: "verb (impf./pf., II) · чиню́, чи́нишь (mobile stress)", en: "to fix / repair", extra: "Watch stress shift: починю́, но почи́нишь, почи́нит!" },
+        { ru: "плати́ть / заплати́ть", grammar: "verb (impf./pf., II) · плачу́, пла́тишь (т→ч, mobile stress) · за + Acc.", en: "to pay (for)", extra: "за + Accusative · плачу́, пла́тишь" },
+        { ru: "включа́ть / включи́ть", grammar: "verb (impf. I / pf. II) · pf. включу́, включи́шь, включи́т (end-stressed!)", en: "to turn on / switch on", extra: "Watch stress: включу́, включи́шь, включи́т!" },
+        { ru: "выключа́ть / вы́ключить", grammar: "verb (impf. I / pf. II) · pf. вы́ключу, вы́ключишь (stress fixed on вы́-)", en: "to turn off / switch off", extra: "Prefix вы́- is always stressed in СВ!" },
+        { ru: "протека́ть / проте́чь", grammar: "verb (impf./pf., I) · pf. протечёт, протеку́т (ч→к); past протёк, протекла́", en: "to leak", extra: "кран протека́ет · труба́ протекла́ / потекла́" }
       ]
     },
     {
       title: "Time, Routine & Logistics Expressions",
       items: [
-        { ru: "по бу́дням", en: "on weekdays", extra: "По бу́дням я встаю́ в семь." },
-        { ru: "по выходны́м", en: "on weekends", extra: "Watch stress on -ны́м! По выходны́м убира́юсь." },
-        { ru: "че́рез день", en: "every other day", extra: "Мы хо́дим в магази́н че́рез день." },
-        { ru: "с утра́ пора́ньше", en: "bright and early / first thing in the morning", extra: "Санте́хник пришёл с утра́ пора́ньше." },
-        { ru: "в после́дний моме́нт", en: "at the last minute", extra: "Хозя́ин отмени́л пока́з в после́дний моме́нт." },
-        { ru: "на дли́тельный срок", en: "for the long term (lease)", extra: "Сдаю́ кварти́ру на дли́тельный срок." },
-        { ru: "зара́нее", en: "in advance / ahead of time", extra: "Предупреди́те, пожа́луйста, зара́нее!" }
+        { ru: "по бу́дням", grammar: "adv. phrase · Dat. pl. of бу́дни (pl. only, Gen. бу́дней)", en: "on weekdays", extra: "По бу́дням я встаю́ в семь." },
+        { ru: "по выходны́м", grammar: "adv. phrase · Dat. pl. of выходны́е (subst. adj., pl. only)", en: "on weekends", extra: "Watch stress on -ны́м! По выходны́м убира́юсь." },
+        { ru: "че́рез день", grammar: "adv. phrase · че́рез + Acc. (день: m., fleeting е, Gen. дня)", en: "every other day", extra: "Мы хо́дим в магази́н че́рез день." },
+        { ru: "с утра́ пора́ньше", grammar: "adv. phrase · у́тро (n., Gen. утра́) + comp. adv. пора́ньше", en: "bright and early / first thing in the morning", extra: "Санте́хник пришёл с утра́ пора́ньше." },
+        { ru: "в после́дний моме́нт", grammar: "adv. phrase · после́дний (soft adj.) + моме́нт (m., Acc.)", en: "at the last minute", extra: "Хозя́ин отмени́л пока́з в после́дний моме́нт." },
+        { ru: "на дли́тельный срок", grammar: "adv. phrase · на + Acc. · срок (m., velar -к, pl. сро́ки)", en: "for the long term (lease)", extra: "Сдаю́ кварти́ру на дли́тельный срок." },
+        { ru: "зара́нее", grammar: "adv. (invar.) · fixed stress on -ра́-", en: "in advance / ahead of time", extra: "Предупреди́те, пожа́луйста, зара́нее!" }
       ]
     }
   ],

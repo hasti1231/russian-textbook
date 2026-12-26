@@ -158,40 +158,40 @@ window.TEXTBOOK_DATA.units.push({
     {
       title: "Cinema, Books & Arts",
       items: [
-        { ru: "сюже́т", en: "plot, storyline", extra: "захва́тывающий / предсказу́емый сюже́т" },
-        { ru: "режиссёр", en: "director (film / theater)", extra: "люби́мый режиссёр (ё is always stressed!)" },
-        { ru: "сцена́рий", en: "script, screenplay", extra: "написа́ть сцена́рий; сла́бый сцена́рий" },
-        { ru: "гла́вный геро́й / герои́ня", en: "main character / protagonist", extra: "сопережива́ть гла́вному геро́ю" },
-        { ru: "экраниза́ция", en: "screen adaptation (of a book)", extra: "уда́чная экраниза́ция рома́на" },
-        { ru: "вы́ставка", en: "exhibition, art show", extra: "сходи́ть на вы́ставку (takes на!)" },
-        { ru: "атмосфе́ра", en: "atmosphere, mood", extra: "мра́чная / ую́тная атмосфе́ра" },
-        { ru: "развя́зка", en: "denouement, plot resolution / twist ending", extra: "неожи́данная развя́зка" }
+        { ru: "сюже́т", grammar: "noun (m., hard) · Gen. сюже́та, pl. сюже́ты", en: "plot, storyline", extra: "захва́тывающий / предсказу́емый сюже́т" },
+        { ru: "режиссёр", grammar: "noun (m., anim., hard) · Acc. = Gen. режиссёра; ё always stressed", en: "director (film / theater)", extra: "люби́мый режиссёр (ё is always stressed!)" },
+        { ru: "сцена́рий", grammar: "noun (m., -ий decl.) · Prep. в сцена́рии (-ии!), pl. сцена́рии, Gen. pl. сцена́риев", en: "script, screenplay", extra: "написа́ть сцена́рий; сла́бый сцена́рий" },
+        { ru: "гла́вный геро́й / герои́ня", grammar: "nouns (m. / f., anim.) · геро́й (m., -й decl.: Gen. геро́я, Gen. pl. геро́ев); герои́ня (f., soft -я, Gen. pl. герои́нь)", en: "main character / protagonist", extra: "сопережива́ть гла́вному геро́ю" },
+        { ru: "экраниза́ция", grammar: "noun (f., -ия decl.) · Dat./Prep. экраниза́ции (-ии!), Gen. pl. экраниза́ций", en: "screen adaptation (of a book)", extra: "уда́чная экраниза́ция рома́на" },
+        { ru: "вы́ставка", grammar: "noun (f., velar -к) · Gen. pl. вы́ставок (fleeting о); takes на + Acc./Prep.", en: "exhibition, art show", extra: "сходи́ть на вы́ставку (takes на!)" },
+        { ru: "атмосфе́ра", grammar: "noun (f., hard, usually sg.) · Gen. атмосфе́ры", en: "atmosphere, mood", extra: "мра́чная / ую́тная атмосфе́ра" },
+        { ru: "развя́зка", grammar: "noun (f., velar -к) · Gen. pl. развя́зок (fleeting о)", en: "denouement, plot resolution / twist ending", extra: "неожи́данная развя́зка" }
       ]
     },
     {
       title: "Describing & Reviewing Verbs",
       items: [
-        { ru: "снима́ть / снять (фильм)", en: "to shoot / film / direct (a movie)", extra: "Фильм снят в Петербу́рге." },
-        { ru: "ста́вить / поста́вить (спекта́кль)", en: "to stage / direct (a play)", extra: "Спекта́кль поста́влен по Че́хову." },
-        { ru: "вдохновля́ть / вдохнови́ть", en: "to inspire", extra: "Его́ кни́ги меня́ вдохновля́ют." },
-        { ru: "разочаро́вывать / разочарова́ть", en: "to disappoint", extra: "Фина́л меня́ разочарова́л." },
-        { ru: "сове́товать / посове́товать", en: "to recommend / advise", extra: "+ Dat. person + Inf. / Acc.: сове́тую посмотре́ть!" },
-        { ru: "запомина́ться / запо́мниться", en: "to stick in one's memory", extra: "Э́та сце́на мне надо́лго запо́мнилась." },
-        { ru: "впечатля́ть / впечатли́ть", en: "to impress", extra: "Игра́ актёров си́льно впечатли́ла." },
-        { ru: "обсужда́ть / обсуди́ть", en: "to discuss / dissect", extra: "Мы весь ве́чер обсужда́ли концо́вку." }
+        { ru: "снима́ть / снять (фильм)", grammar: "verb (impf./pf., I) · pf. сниму́, сни́мешь; past снял, сняла́; short pass. снят, снята́", en: "to shoot / film / direct (a movie)", extra: "Фильм снят в Петербу́рге." },
+        { ru: "ста́вить / поста́вить (спекта́кль)", grammar: "verb (impf./pf., II) · ста́влю, ста́вишь (в→вл); short pass. поста́влен; спекта́кль (m., soft -ь)", en: "to stage / direct (a play)", extra: "Спекта́кль поста́влен по Че́хову." },
+        { ru: "вдохновля́ть / вдохнови́ть", grammar: "verb (impf. I / pf. II) · pf. вдохновлю́, вдохнови́шь (в→вл, end-stressed)", en: "to inspire", extra: "Его́ кни́ги меня́ вдохновля́ют." },
+        { ru: "разочаро́вывать / разочарова́ть", grammar: "verb (impf./pf., I) · pf. -ова-→-у-: разочару́ю, -ешь", en: "to disappoint", extra: "Фина́л меня́ разочарова́л." },
+        { ru: "сове́товать / посове́товать", grammar: "verb (impf./pf., I) · -ова-→-у-: сове́тую, -ешь · + Dat. + Inf./Acc.", en: "to recommend / advise", extra: "+ Dat. person + Inf. / Acc.: сове́тую посмотре́ть!" },
+        { ru: "запомина́ться / запо́мниться", grammar: "verb (impf. I / pf. II, refl.) · pf. запо́мнится, запо́мнятся · + Dat.", en: "to stick in one's memory", extra: "Э́та сце́на мне надо́лго запо́мнилась." },
+        { ru: "впечатля́ть / впечатли́ть", grammar: "verb (impf. I / pf. II) · pf. впечатлю́, впечатли́шь (end-stressed)", en: "to impress", extra: "Игра́ актёров си́льно впечатли́ла." },
+        { ru: "обсужда́ть / обсуди́ть", grammar: "verb (impf. I / pf. II) · pf. обсужу́, обсу́дишь (д→ж, mobile stress) · + direct Acc.", en: "to discuss / dissect", extra: "Мы весь ве́чер обсужда́ли концо́вку." }
       ]
     },
     {
       title: "High-Frequency Participles in Everyday Life",
       items: [
-        { ru: "закры́тый", en: "closed, shut (short: закры́т / -а / -о / -ы)", extra: "Музе́й сего́дня закры́т." },
-        { ru: "откры́тый", en: "open, opened (short: откры́т / -а / -о / -ы)", extra: "Вы́ставка откры́та до ма́я." },
-        { ru: "напи́санный", en: "written (short: напи́сан / -а / -о / -ы)", extra: "Рома́н напи́сан в 1866 году́." },
-        { ru: "сде́ланный", en: "made, done (short: сде́лан / -а / -о / -ы)", extra: "Всё сде́лано на вы́сшем у́ровне." },
-        { ru: "люби́мый", en: "favorite, beloved (present passive of люби́ть!)", extra: "мой люби́мый режиссёр" },
-        { ru: "вы́шедший", en: "that came out / newly released (past active)", extra: "фильм, вы́шедший в про́шлом году́" },
-        { ru: "происходя́щий", en: "happening, taking place (present active)", extra: "происходя́щее на экра́не (stress on -дя́-!)" },
-        { ru: "сби́тый с то́лку", en: "bewildered, thrown off, confused", extra: "Он вы́шел сби́тым с то́лку." }
+        { ru: "закры́тый", grammar: "past pass. part. / adj. (hard) · short: закры́т, закры́та, закры́то, закры́ты", en: "closed, shut (short: закры́т / -а / -о / -ы)", extra: "Музе́й сего́дня закры́т." },
+        { ru: "откры́тый", grammar: "past pass. part. / adj. (hard) · short: откры́т, откры́та, откры́то, откры́ты", en: "open, opened (short: откры́т / -а / -о / -ы)", extra: "Вы́ставка откры́та до ма́я." },
+        { ru: "напи́санный", grammar: "past pass. part. (hard; -нн- → -н- in short) · short: напи́сан, -а, -о, -ы", en: "written (short: напи́сан / -а / -о / -ы)", extra: "Рома́н напи́сан в 1866 году́." },
+        { ru: "сде́ланный", grammar: "past pass. part. (hard; -нн- → -н- in short) · short: сде́лан, -а, -о, -ы", en: "made, done (short: сде́лан / -а / -о / -ы)", extra: "Всё сде́лано на вы́сшем у́ровне." },
+        { ru: "люби́мый", grammar: "pres. pass. part. / adj. (hard) · short: люби́м, -а, -о, -ы", en: "favorite, beloved (present passive of люби́ть!)", extra: "мой люби́мый режиссёр" },
+        { ru: "вы́шедший", grammar: "past act. part. (sibilant -ш decl., no short form) · from вы́йти; m. Gen. вы́шедшего", en: "that came out / newly released (past active)", extra: "фильм, вы́шедший в про́шлом году́" },
+        { ru: "происходя́щий", grammar: "pres. act. part. (sibilant -щ decl., no short form) · from происходи́ть; n. subst. происходя́щее", en: "happening, taking place (present active)", extra: "происходя́щее на экра́не (stress on -дя́-!)" },
+        { ru: "сби́тый с то́лку", grammar: "past pass. part. idiom · сби́тый (short: сбит, сби́та); то́лку = partitive Gen. of толк (m.)", en: "bewildered, thrown off, confused", extra: "Он вы́шел сби́тым с то́лку." }
       ]
     }
   ],

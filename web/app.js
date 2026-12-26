@@ -12,6 +12,7 @@
     darkMode: false,
     ttsRate: 0.9,
     voiceURI: "__mp3__",
+    completedSections: {},
     diagAnswers: {},
     mockAnswers: {},
     unitAnswers: {},
@@ -27,10 +28,31 @@
     glossaryQuery: ""
   };
 
+  const COURSE_MODULES = [
+    "Module 1: Everyday Life, People & Opinions",
+    "Module 2: Movement, Travel & Survival",
+    "Module 3: Work, Studies & Complex Ideas",
+    "Module 4: Media, Culture & Bridging to B2"
+  ];
+
+  const UNIT_SECTIONS = [
+    { key: "goals", num: 1, label: "1. Goals", short: "Unit Goals" },
+    { key: "dialogue", num: 2, label: "2. Dialogue", short: "Dialogue" },
+    { key: "slang", num: 3, label: "3. Жива́я речь (Slang)", short: "Slang & Spoken" },
+    { key: "vocab", num: 4, label: "4. Vocabulary & Cards", short: "Vocabulary & Cards" },
+    { key: "grammar", num: 5, label: "5. Grammar Workshop", short: "Grammar Workshop" },
+    { key: "reading", num: 6, label: "6. Reading & Culture", short: "Reading & Culture" },
+    { key: "practice", num: 7, label: "7. Writing & Speaking", short: "Writing & Speaking" },
+    { key: "drills", num: 8, label: "8. Self-Check Drills", short: "Self-Check Drills" }
+  ];
+
   let state = loadState();
+  const expandedGroups = new Set(["front", "mod-0", "mod-1", "mod-2", "mod-3", "back"]);
+  const expandedUnits = new Set(state.view && state.view.startsWith("unit-") ? [state.view] : ["unit-01"]);
   const originalTextMap = new WeakMap();
   let activeBlankInput = null;
   let dialoguePlaying = false;
+  let audioSeq = 0;
   let sharedAudio = typeof Audio !== "undefined" ? new Audio() : null;
   if (sharedAudio) {
     sharedAudio.preload = "auto";
@@ -42,19 +64,33 @@
   let fcFlipped = false;
   let fcDeck = [];
 
+  function createFreshDefaultState() {
+    return {
+      ...defaultState,
+      completedSections: {},
+      diagAnswers: {},
+      mockAnswers: {},
+      unitAnswers: {},
+      unitDrafts: {},
+      translationRatings: {},
+      checklist: {},
+      flashcardMastered: {}
+    };
+  }
+
   function loadState() {
     try {
       const rawV2 = localStorage.getItem(STORAGE_KEY);
-      if (rawV2) return { ...defaultState, ...JSON.parse(rawV2) };
+      if (rawV2) return { ...createFreshDefaultState(), ...JSON.parse(rawV2) };
       const rawV1 = localStorage.getItem("zhivoy_russkiy_b1_state_v1");
       if (rawV1) {
         const parsed = JSON.parse(rawV1);
         // Upgrade smoothly to Studio MP3 default when migrating from v1
-        return { ...defaultState, ...parsed, voiceURI: "__mp3__" };
+        return { ...createFreshDefaultState(), ...parsed, voiceURI: "__mp3__" };
       }
-      return { ...defaultState };
+      return createFreshDefaultState();
     } catch {
-      return { ...defaultState };
+      return createFreshDefaultState();
     }
   }
 
@@ -76,7 +112,7 @@
     "glossaryTab", "glossaryUnit", "glossaryQuery"
   ];
   const SYNC_MAP_KEYS = [
-    "diagAnswers", "mockAnswers", "unitAnswers", "unitDrafts",
+    "completedSections", "diagAnswers", "mockAnswers", "unitAnswers", "unitDrafts",
     "translationRatings", "checklist", "flashcardMastered"
   ];
   const UNSAFE_KEYS = new Set(["__proto__", "constructor", "prototype"]);
@@ -101,7 +137,7 @@
         if (UNSAFE_KEYS.has(mk)) return;
         const val = m[mk];
         if (val === undefined || val === null) return;
-        if ((k === "checklist" || k === "flashcardMastered") && !val) return;
+        if ((k === "checklist" || k === "flashcardMastered" || k === "completedSections") && !val) return;
         if (k === "unitDrafts" && typeof val === "string" && val.trim() === "") return;
         clean[mk] = val;
         count++;
@@ -183,7 +219,7 @@
       throw new Error("This doesn't look like a Живо́й ру́сский B1 backup.");
     }
 
-    const out = { ...defaultState };
+    const out = createFreshDefaultState();
     SYNC_PRIMITIVE_KEYS.forEach((k) => {
       if (source[k] === undefined) return;
       if (typeof source[k] === typeof defaultState[k]) {
@@ -208,7 +244,7 @@
           else if (isPlainObject(val) && typeof val.correct === "boolean") clean[mk] = { correct: val.correct };
         } else if (k === "unitDrafts" || k === "translationRatings") {
           if (typeof val === "string") clean[mk] = val;
-        } else if (k === "checklist" || k === "flashcardMastered") {
+        } else if (k === "checklist" || k === "flashcardMastered" || k === "completedSections") {
           if (typeof val === "boolean") clean[mk] = val;
         }
       });
@@ -283,10 +319,17 @@
     });
     merged.flashcardMastered = mergedCards;
 
+    const mergedSections = { ...(localState.completedSections || {}) };
+    Object.keys(incomingState.completedSections || {}).forEach((k) => {
+      mergedSections[k] = Boolean(mergedSections[k] || incomingState.completedSections[k]);
+    });
+    merged.completedSections = mergedSections;
+
     return merged;
   }
 
   function summarizeProgress(st = state) {
+    const courseSec = getCourseSectionStats(st);
     let drillsDone = 0;
     let drillsTotal = 0;
     DATA.units.forEach((u) => {
@@ -303,7 +346,15 @@
     const mastered = Object.values(st.flashcardMastered || {}).filter(Boolean).length;
     const drafts = Object.values(st.unitDrafts || {}).filter((v) => typeof v === "string" && v.trim()).length;
     const exams = Object.keys(st.diagAnswers || {}).length + Object.keys(st.mockAnswers || {}).length;
-    return { drillsDone, drillsTotal, mastered, drafts, exams };
+    return {
+      sectionsDone: courseSec.done,
+      sectionsTotal: courseSec.total,
+      drillsDone,
+      drillsTotal,
+      mastered,
+      drafts,
+      exams
+    };
   }
 
   function copyTextRobust(text, fallbackTextarea) {
@@ -447,6 +498,7 @@
   }
 
   function stopAudio() {
+    audioSeq++;
     dialoguePlaying = false;
     if (sharedAudio) {
       sharedAudio.onended = null;
@@ -461,6 +513,7 @@
   }
 
   function playRussianAudio(text, audioId, onEnd) {
+    const seq = ++audioSeq;
     if (sharedAudio) {
       sharedAudio.onended = null;
       sharedAudio.onerror = null;
@@ -477,34 +530,37 @@
       if ("preservesPitch" in sharedAudio) sharedAudio.preservesPitch = true;
       if ("webkitPreservesPitch" in sharedAudio) sharedAudio.webkitPreservesPitch = true;
       sharedAudio.onended = () => {
+        if (seq !== audioSeq) return;
         sharedAudio.onended = null;
         sharedAudio.onerror = null;
         if (onEnd) onEnd();
       };
       sharedAudio.onerror = () => {
+        if (seq !== audioSeq) return;
         sharedAudio.onended = null;
         sharedAudio.onerror = null;
-        speakViaBrowserTTS(text, onEnd);
+        speakViaBrowserTTS(text, onEnd, seq);
       };
       const playPromise = sharedAudio.play();
       if (playPromise && typeof playPromise.catch === "function") {
-        playPromise.catch(() => {
+        playPromise.catch((err) => {
+          if (seq !== audioSeq || (err && err.name === "AbortError")) return;
           sharedAudio.onended = null;
           sharedAudio.onerror = null;
-          speakViaBrowserTTS(text, onEnd);
+          speakViaBrowserTTS(text, onEnd, seq);
         });
       }
       return;
     }
 
     // 2. Otherwise use Browser Web Speech API
-    speakViaBrowserTTS(text, onEnd);
+    speakViaBrowserTTS(text, onEnd, seq);
   }
 
-  function speakViaBrowserTTS(text, onEnd) {
+  function speakViaBrowserTTS(text, onEnd, seq = audioSeq) {
     if (!("speechSynthesis" in window)) {
       showToast("Audio playback isn't supported in this browser.");
-      if (onEnd) onEnd();
+      if (onEnd && seq === audioSeq) onEnd();
       return;
     }
     const clean = stripStress(text).replace(/[↗↘|]/g, " ").replace(/\s+/g, " ").trim();
@@ -516,8 +572,9 @@
     const chosen = ruVoices.find((v) => v.voiceURI === state.voiceURI) || ruVoices[0];
     if (chosen) utter.voice = chosen;
 
-    utter.onend = () => { if (onEnd) onEnd(); };
+    utter.onend = () => { if (seq === audioSeq && onEnd) onEnd(); };
     utter.onerror = () => {
+      if (seq !== audioSeq) return;
       if (onEnd) onEnd();
       showToast("Tip: Choose Studio MP3 or install a Russian voice in OS Speech settings.");
     };
@@ -528,117 +585,208 @@
     return DATA.units.find((u) => u.id === id);
   }
 
-  function getUnitDrillStats(unit) {
-    const total =
-      unit.drills.fillBlanks.items.length +
-      unit.drills.grammarMc.items.length +
-      unit.drills.registerRadar.items.length +
-      unit.drills.translations.items.length;
+  function getSectionKey(unitId, sectionKey) {
+    return `${unitId}-${sectionKey}`;
+  }
+
+  function isSectionCompleted(unitId, sectionKey, st = state) {
+    return Boolean(st.completedSections && st.completedSections[getSectionKey(unitId, sectionKey)]);
+  }
+
+  function getUnitSectionStats(unitId, st = state) {
+    const total = UNIT_SECTIONS.length;
     let done = 0;
-    unit.drills.fillBlanks.items.forEach((it) => { if (state.unitAnswers[it.id]?.correct) done++; });
-    unit.drills.grammarMc.items.forEach((it) => { if (state.unitAnswers[it.id] !== undefined) done++; });
-    unit.drills.registerRadar.items.forEach((it) => { if (state.unitAnswers[it.id] !== undefined) done++; });
-    unit.drills.translations.items.forEach((it) => { if (state.translationRatings[it.id]) done++; });
+    UNIT_SECTIONS.forEach((sec) => {
+      if (isSectionCompleted(unitId, sec.key, st)) done++;
+    });
+    return { done, total };
+  }
+
+  function getModuleSectionStats(modName, st = state) {
+    const modUnits = DATA.roadmap.filter((r) => r.module === modName && getUnitById(r.id));
+    let done = 0;
+    let total = 0;
+    modUnits.forEach((r) => {
+      const s = getUnitSectionStats(r.id, st);
+      done += s.done;
+      total += s.total;
+    });
+    return { done, total };
+  }
+
+  function getCourseSectionStats(st = state) {
+    let done = 0;
+    let total = 0;
+    DATA.units.forEach((u) => {
+      const s = getUnitSectionStats(u.id, st);
+      done += s.done;
+      total += s.total;
+    });
     return { done, total };
   }
 
   function updateProgressWidget() {
-    let totalAll = 0;
-    let doneAll = 0;
-    DATA.units.forEach((u) => {
-      const s = getUnitDrillStats(u);
-      totalAll += s.total;
-      doneAll += s.done;
-    });
-    const pct = totalAll ? Math.round((doneAll / totalAll) * 100) : 0;
+    const course = getCourseSectionStats(state);
+    const pct = course.total ? Math.round((course.done / course.total) * 100) : 0;
     document.getElementById("progress-pct").textContent = `${pct}%`;
     document.getElementById("progress-bar-fill").style.width = `${pct}%`;
 
     const activeUnit = getUnitById(state.view);
     if (activeUnit) {
-      const s = getUnitDrillStats(activeUnit);
-      document.getElementById("progress-meta").textContent = `Unit ${activeUnit.num}: ${s.done}/${s.total} drills · Total: ${doneAll}/${totalAll}`;
+      const modIdx = COURSE_MODULES.indexOf(activeUnit.module);
+      const modStats = getModuleSectionStats(activeUnit.module, state);
+      const uStats = getUnitSectionStats(activeUnit.id, state);
+      const modLabel = modIdx >= 0 ? `Mod ${modIdx + 1}: ${modStats.done}/${modStats.total} · ` : "";
+      document.getElementById("progress-meta").textContent = `${modLabel}Unit ${activeUnit.num}: ${uStats.done}/${uStats.total} · Total: ${course.done}/${course.total}`;
     } else {
-      document.getElementById("progress-meta").textContent = `${doneAll}/${totalAll} course drills completed`;
+      document.getElementById("progress-meta").textContent = `${course.done}/${course.total} sections completed across ${COURSE_MODULES.length} modules`;
     }
   }
 
   // Sidebar Navigation
   function renderSidebar() {
+    const sidebarEl = document.getElementById("sidebar");
+    const savedScrollTop = sidebarEl ? sidebarEl.scrollTop : 0;
     const nav = document.getElementById("sidebar-nav");
-    const modules = [
-      "Module 1: Everyday Life, People & Opinions",
-      "Module 2: Movement, Travel & Survival",
-      "Module 3: Work, Studies & Complex Ideas",
-      "Module 4: Media, Culture & Bridging to B2"
-    ];
 
+    const frontOpen = expandedGroups.has("front");
     let html = `
-      <div class="nav-group-label">Front Matter</div>
-      <button class="nav-item ${state.view === "home" ? "active" : ""}" data-view="home">
-        <span>How to Study &amp; Syllabus</span>
-      </button>
-      <button class="nav-item ${state.view === "diagnostic" ? "active" : ""}" data-view="diagnostic">
-        <span>A2 → B1 Diagnostic</span>
-        <span class="nav-badge ready">18 Qs</span>
+      <button type="button" class="nav-group-toggle" data-toggle-group="front" aria-expanded="${frontOpen ? "true" : "false"}">
+        <span class="nav-group-left"><span class="nav-group-chev">${frontOpen ? "▾" : "▸"}</span><span>Front Matter</span></span>
       </button>
     `;
+    if (frontOpen) {
+      html += `
+        <div class="nav-group-body">
+          <button class="nav-item ${state.view === "home" ? "active" : ""}" data-view="home">
+            <span>How to Study &amp; Syllabus</span>
+          </button>
+          <button class="nav-item ${state.view === "diagnostic" ? "active" : ""}" data-view="diagnostic">
+            <span>A2 → B1 Diagnostic</span>
+            <span class="nav-badge ready">18 Qs</span>
+          </button>
+        </div>
+      `;
+    }
 
-    modules.forEach((modName, mi) => {
-      html += `<div class="nav-group-label">Module ${mi + 1}</div>`;
+    COURSE_MODULES.forEach((modName, mi) => {
+      const groupId = `mod-${mi}`;
+      const modOpen = expandedGroups.has(groupId);
+      const modStats = getModuleSectionStats(modName, state);
+      const modComplete = modStats.total > 0 && modStats.done === modStats.total;
+      html += `
+        <button type="button" class="nav-group-toggle" data-toggle-group="${groupId}" aria-expanded="${modOpen ? "true" : "false"}">
+          <span class="nav-group-left"><span class="nav-group-chev">${modOpen ? "▾" : "▸"}</span><span>Module ${mi + 1}</span></span>
+          <span class="nav-mod-badge ${modComplete ? "ready" : ""}" title="${escapeHtml(modName)}: ${modStats.done} of ${modStats.total} sections completed">
+            ${modComplete ? "✓ " : ""}${modStats.done}/${modStats.total}
+          </span>
+        </button>
+      `;
+      if (!modOpen) return;
+
+      html += `<div class="nav-group-body">`;
       DATA.roadmap
         .filter((r) => r.module === modName)
         .forEach((r) => {
           const loaded = !!getUnitById(r.id);
-          const uObj = getUnitById(r.id);
-          const stats = uObj ? getUnitDrillStats(uObj) : null;
+          const stats = loaded ? getUnitSectionStats(r.id, state) : { done: 0, total: UNIT_SECTIONS.length };
+          const allDone = loaded && stats.done === stats.total && stats.total > 0;
+          const partial = loaded && stats.done > 0 && stats.done < stats.total;
+          const isExpanded = loaded && expandedUnits.has(r.id);
+
+          const unitIconCls = allDone ? "is-done" : partial ? "is-partial" : "";
+          const unitIconGlyph = allDone ? "✓" : partial ? "◐" : "";
+          const unitIconLabel = allDone ? "Completed" : partial ? "In progress" : "Not started";
+
           const badge = loaded
-            ? stats.done === stats.total && stats.total > 0
-              ? `<span class="nav-badge ready">✓</span>`
-              : stats.done > 0
-                ? `<span class="nav-badge">${stats.done}/${stats.total}</span>`
-                : ""
+            ? `<span class="nav-badge ${allDone ? "ready" : ""}">${stats.done}/${stats.total}</span>`
             : `<span class="nav-badge">Soon</span>`;
 
+          html += `<div class="nav-unit-block">`;
           html += `
-            <button class="nav-item ${state.view === r.id ? "active" : ""} ${loaded ? "" : "locked"}" ${loaded ? `data-view="${r.id}"` : `data-upcoming="${r.num}"`}>
-              <span>${r.num}. ${r.titleRu}</span>
-              ${badge}
-            </button>
+            <div class="nav-unit-row">
+              ${loaded
+                ? `<button type="button" class="nav-expand-btn" data-toggle-expand="${r.id}" aria-expanded="${isExpanded ? "true" : "false"}" title="${isExpanded ? "Hide sections" : "Show sections"}">${isExpanded ? "▾" : "▸"}</button>`
+                : ""}
+              <button class="nav-item ${state.view === r.id ? "active" : ""} ${loaded ? "" : "locked"}" ${loaded ? `data-view="${r.id}"` : `data-upcoming="${r.num}"`}>
+                <span class="nav-item-main">
+                  <span class="sec-status-icon ${unitIconCls}" title="Unit ${r.num}: ${unitIconLabel}" aria-label="${unitIconLabel}">${unitIconGlyph}</span>
+                  <span class="nav-item-label">${r.num}. ${r.titleRu}</span>
+                </span>
+                ${badge}
+              </button>
+            </div>
           `;
-          if (loaded && state.view === r.id) {
-            const subs = [
-              { id: `${r.id}-goals`, label: "1. Goals" },
-              { id: `${r.id}-dialogue`, label: "2. Dialogue" },
-              { id: `${r.id}-slang`, label: "3. Жива́я речь (Slang)" },
-              { id: `${r.id}-vocab`, label: "4. Vocabulary & Cards" },
-              { id: `${r.id}-grammar`, label: "5. Grammar Workshop" },
-              { id: `${r.id}-reading`, label: "6. Reading & Culture" },
-              { id: `${r.id}-practice`, label: "7. Writing & Speaking" },
-              { id: `${r.id}-drills`, label: "8. Self-Check Drills" }
-            ];
-            html += `<div class="nav-sublist">${subs.map((s) => `<a class="nav-sublink" href="#${s.id}">${s.label}</a>`).join("")}</div>`;
+
+          if (loaded && isExpanded) {
+            html += `<div class="nav-sublist">${UNIT_SECTIONS.map((s) => {
+              const secId = getSectionKey(r.id, s.key);
+              const secDone = isSectionCompleted(r.id, s.key, state);
+              return `
+                <a class="nav-sublink ${secDone ? "is-done" : ""}" href="#${secId}" data-jump-unit="${r.id}" data-jump-sec="${secId}">
+                  <span class="sec-status-icon ${secDone ? "is-done" : ""}" title="${secDone ? "Completed" : "Not completed"}" aria-label="${secDone ? "Completed" : "Not completed"}">${secDone ? "✓" : ""}</span>
+                  <span>${s.label}</span>
+                </a>
+              `;
+            }).join("")}</div>`;
+          } else if (loaded) {
+            html += `<div class="nav-sec-dots" aria-label="Unit ${r.num} section progress: ${stats.done} of ${stats.total} completed">${UNIT_SECTIONS.map((s) => {
+              const secDone = isSectionCompleted(r.id, s.key, state);
+              return `<span class="nav-sec-dot ${secDone ? "is-done" : ""}" title="${s.label}: ${secDone ? "Completed" : "Not completed"}"></span>`;
+            }).join("")}</div>`;
           }
+          html += `</div>`;
         });
+      html += `</div>`;
     });
 
     if (DATA.appendices) {
+      const backOpen = expandedGroups.has("back");
       html += `
-        <div class="nav-group-label">Back Matter &amp; Reference</div>
-        <button class="nav-item ${state.view === "grammar-ref" ? "active" : ""}" data-view="grammar-ref">
-          <span>Grammar Reference Hub</span>
-        </button>
-        <button class="nav-item ${state.view === "glossary" ? "active" : ""}" data-view="glossary">
-          <span>Full Glossary &amp; Slang Index</span>
-        </button>
-        <button class="nav-item ${state.view === "mock-exam" ? "active" : ""}" data-view="mock-exam">
-          <span>ТРКИ-1 Capstone Mock</span>
-          <span class="nav-badge ready">B1</span>
+        <button type="button" class="nav-group-toggle" data-toggle-group="back" aria-expanded="${backOpen ? "true" : "false"}">
+          <span class="nav-group-left"><span class="nav-group-chev">${backOpen ? "▾" : "▸"}</span><span>Back Matter &amp; Reference</span></span>
         </button>
       `;
+      if (backOpen) {
+        html += `
+          <div class="nav-group-body">
+            <button class="nav-item ${state.view === "grammar-ref" ? "active" : ""}" data-view="grammar-ref">
+              <span>Grammar Reference Hub</span>
+            </button>
+            <button class="nav-item ${state.view === "glossary" ? "active" : ""}" data-view="glossary">
+              <span>Full Glossary &amp; Slang Index</span>
+            </button>
+            <button class="nav-item ${state.view === "mock-exam" ? "active" : ""}" data-view="mock-exam">
+              <span>ТРКИ-1 Capstone Mock</span>
+              <span class="nav-badge ready">B1</span>
+            </button>
+          </div>
+        `;
+      }
     }
 
     nav.innerHTML = html;
+
+    nav.querySelectorAll("[data-toggle-group]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const gid = btn.dataset.toggleGroup;
+        if (expandedGroups.has(gid)) expandedGroups.delete(gid);
+        else expandedGroups.add(gid);
+        renderSidebar();
+        applyStressMode(nav);
+      });
+    });
+
+    nav.querySelectorAll("[data-toggle-expand]").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const uid = btn.dataset.toggleExpand;
+        if (expandedUnits.has(uid)) expandedUnits.delete(uid);
+        else expandedUnits.add(uid);
+        renderSidebar();
+        applyStressMode(nav);
+      });
+    });
 
     nav.querySelectorAll("[data-view]").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -652,8 +800,18 @@
     });
 
     nav.querySelectorAll(".nav-sublink").forEach((link) => {
-      link.addEventListener("click", () => setSidebarOpen(false));
+      link.addEventListener("click", (e) => {
+        const targetUnit = link.dataset.jumpUnit;
+        const targetSec = link.dataset.jumpSec;
+        if (targetUnit && targetUnit !== state.view) {
+          e.preventDefault();
+          switchView(targetUnit, targetSec);
+        }
+        setSidebarOpen(false);
+      });
     });
+
+    if (sidebarEl) sidebarEl.scrollTop = savedScrollTop;
   }
 
   // View: Home / Syllabus
@@ -730,6 +888,15 @@
         </div>
         ${DATA.roadmap.map((u) => {
           const loaded = !!getUnitById(u.id);
+          const uStats = loaded ? getUnitSectionStats(u.id, state) : null;
+          const allDone = loaded && uStats.done === uStats.total;
+          const badgeText = !loaded
+            ? "Planned"
+            : allDone
+              ? `✓ ${uStats.done}/${uStats.total}`
+              : uStats.done > 0
+                ? `${uStats.done}/${uStats.total} sections`
+                : "Open →";
           return `
             <div class="roadmap-card ${loaded ? "is-ready" : ""}" ${loaded ? `data-open-unit="${u.id}"` : ""}>
               <div>
@@ -737,7 +904,7 @@
                 <div style="font-weight:700; font-size:16px;">Unit ${u.num}: ${u.titleRu} — <span style="font-weight:500;">${u.titleEn}</span></div>
                 <div style="font-size:13.5px; color:var(--cobalt); margin-top:2px;">Grammar: ${u.grammar}</div>
               </div>
-              <span class="nav-badge ${loaded ? "ready" : ""}">${loaded ? "Open →" : "Planned"}</span>
+              <span class="nav-badge ${allDone || (loaded && uStats.done === 0) ? "ready" : ""}">${badgeText}</span>
             </div>
           `;
         }).join("")}
@@ -1000,6 +1167,23 @@
     const prevUnit = DATA.units.find((u) => u.num === unit.num - 1);
     const nextUnit = DATA.units.find((u) => u.num === unit.num + 1);
 
+    const secDone = (key) => isSectionCompleted(uid, key, state);
+    const renderDonePill = (key) => {
+      const done = secDone(key);
+      return `<span class="section-done-pill" data-sec-pill="${uid}-${key}" ${done ? "" : "hidden"}>✓ Completed</span>`;
+    };
+    const renderCompleteBar = (key, num) => {
+      const secId = `${uid}-${key}`;
+      const done = secDone(key);
+      return `
+        <div class="section-complete-bar" data-sec-bar="${secId}">
+          <button type="button" class="btn ${done ? "btn-completed" : "btn-primary"} btn-sm section-complete-btn" data-toggle-section="${secId}" data-sec-num="${num}" aria-pressed="${done ? "true" : "false"}">
+            ${done ? "✓ Completed (Undo)" : "✓ Mark Section Completed"}
+          </button>
+        </div>
+      `;
+    };
+
     main.innerHTML = `
       <section class="hero-card">
         <div class="kicker">${unit.module} · ${unit.level}</div>
@@ -1008,37 +1192,41 @@
         <nav class="unit-toc" aria-label="Unit ${unit.num} table of contents">
           <div class="unit-toc-label">Table of Contents</div>
           <div class="unit-toc-grid">
-            ${unitTocItems.map((item) => `
-              <a class="toc-link" href="#${item.id}">
-                <span class="toc-num">${item.num}</span>
+            ${unitTocItems.map((item) => {
+              const done = Boolean(state.completedSections && state.completedSections[item.id]);
+              return `
+              <a class="toc-link ${done ? "is-completed" : ""}" href="#${item.id}" data-toc-sec="${item.id}" data-toc-num="${item.num}">
+                <span class="toc-num">${done ? "✓" : item.num}</span>
                 <span class="toc-text">
                   <span class="toc-ru">${item.ru}</span>
                   <span class="toc-en">${item.en}</span>
                 </span>
               </a>
-            `).join("")}
+            `;
+            }).join("")}
           </div>
         </nav>
       </section>
 
       <!-- 1. Goals -->
-      <section class="section-card" id="${uid}-goals">
+      <section class="section-card ${secDone("goals") ? "is-completed" : ""}" id="${uid}-goals">
         <div class="section-header">
           <div>
-            <span class="section-num">Section 1 · Це́ли уро́ка</span>
+            <span class="section-num">Section 1 · Це́ли уро́ка${renderDonePill("goals")}</span>
             <h2 class="section-title">Unit Goals</h2>
           </div>
         </div>
         <ul class="goal-list">
           ${unit.goals.map((g) => `<li><span class="goal-check">✓</span><span>${g}</span></li>`).join("")}
         </ul>
+        ${renderCompleteBar("goals", 1)}
       </section>
 
       <!-- 2. Dialogue -->
-      <section class="section-card" id="${uid}-dialogue">
+      <section class="section-card ${secDone("dialogue") ? "is-completed" : ""}" id="${uid}-dialogue">
         <div class="section-header">
           <div>
-            <span class="section-num">Section 2 · Разгово́р</span>
+            <span class="section-num">Section 2 · Разгово́р${renderDonePill("dialogue")}</span>
             <h2 class="section-title">«${unit.dialogue.titleRu}»</h2>
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
@@ -1083,13 +1271,14 @@
             </tbody>
           </table>
         </div>
+        ${renderCompleteBar("dialogue", 2)}
       </section>
 
       <!-- 3. Живая речь -->
-      <section class="section-card" id="${uid}-slang">
+      <section class="section-card ${secDone("slang") ? "is-completed" : ""}" id="${uid}-slang">
         <div class="section-header">
           <div>
-            <span class="section-num">Section 3 · Жива́я речь</span>
+            <span class="section-num">Section 3 · Жива́я речь${renderDonePill("slang")}</span>
             <h2 class="section-title">Real-World Slang &amp; Spoken Russian</h2>
           </div>
         </div>
@@ -1116,13 +1305,14 @@
             </div>
           `).join("")}
         </div>
+        ${renderCompleteBar("slang", 3)}
       </section>
 
       <!-- 4. Vocabulary & Flashcards -->
-      <section class="section-card" id="${uid}-vocab">
+      <section class="section-card ${secDone("vocab") ? "is-completed" : ""}" id="${uid}-vocab">
         <div class="section-header">
           <div>
-            <span class="section-num">Section 4 · Слова́рь</span>
+            <span class="section-num">Section 4 · Слова́рь${renderDonePill("vocab")}</span>
             <h2 class="section-title">Core Vocabulary &amp; Collocations</h2>
           </div>
           <div class="tab-bar">
@@ -1131,24 +1321,26 @@
           </div>
         </div>
         <div id="vocab-body"></div>
+        ${renderCompleteBar("vocab", 4)}
       </section>
 
       <!-- 5. Grammar Workshop -->
-      <section class="section-card" id="${uid}-grammar">
+      <section class="section-card ${secDone("grammar") ? "is-completed" : ""}" id="${uid}-grammar">
         <div class="section-header">
           <div>
-            <span class="section-num">Section 5 · Грамма́тика</span>
+            <span class="section-num">Section 5 · Грамма́тика${renderDonePill("grammar")}</span>
             <h2 class="section-title">Grammar Workshop</h2>
           </div>
         </div>
         ${renderGrammarPillars(unit.grammar.pillars)}
+        ${renderCompleteBar("grammar", 5)}
       </section>
 
       <!-- 6. Reading & Culture -->
-      <section class="section-card" id="${uid}-reading">
+      <section class="section-card ${secDone("reading") ? "is-completed" : ""}" id="${uid}-reading">
         <div class="section-header">
           <div>
-            <span class="section-num">Section 6 · Чте́ние и культу́ра</span>
+            <span class="section-num">Section 6 · Чте́ние и культу́ра${renderDonePill("reading")}</span>
             <h2 class="section-title">${unit.reading.titleRu}</h2>
           </div>
         </div>
@@ -1190,13 +1382,14 @@
             </div>
           `).join("")}
         </div>
+        ${renderCompleteBar("reading", 6)}
       </section>
 
       <!-- 7. Practice -->
-      <section class="section-card" id="${uid}-practice">
+      <section class="section-card ${secDone("practice") ? "is-completed" : ""}" id="${uid}-practice">
         <div class="section-header">
           <div>
-            <span class="section-num">Section 7 · Пра́ктика</span>
+            <span class="section-num">Section 7 · Пра́ктика${renderDonePill("practice")}</span>
             <h2 class="section-title">Writing Workshop &amp; Solo Speaking Lab</h2>
           </div>
         </div>
@@ -1249,13 +1442,14 @@
             </label>
           `).join("")}
         </div>
+        ${renderCompleteBar("practice", 7)}
       </section>
 
       <!-- 8. Self-Check Drills -->
-      <section class="section-card" id="${uid}-drills">
+      <section class="section-card ${secDone("drills") ? "is-completed" : ""}" id="${uid}-drills">
         <div class="section-header">
           <div>
-            <span class="section-num">Section 8 · Прове́рка</span>
+            <span class="section-num">Section 8 · Прове́рка${renderDonePill("drills")}</span>
             <h2 class="section-title">Interactive Self-Check Drills</h2>
           </div>
         </div>
@@ -1295,6 +1489,8 @@
           <div id="translations-container"></div>
         </div>
 
+        ${renderCompleteBar("drills", 8)}
+
         <div class="unit-footer-nav">
           ${prevUnit
             ? `<button class="btn btn-secondary" data-jump-view="${prevUnit.id}">← Unit ${prevUnit.num}: ${prevUnit.titleRu}</button>`
@@ -1316,6 +1512,50 @@
 
     main.querySelectorAll("[data-jump-view]").forEach((btn) => {
       btn.addEventListener("click", () => switchView(btn.dataset.jumpView));
+    });
+
+    main.querySelectorAll("[data-toggle-section]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const secId = btn.dataset.toggleSection;
+        const secNum = btn.dataset.secNum;
+        if (!state.completedSections) state.completedSections = {};
+        const nowDone = !state.completedSections[secId];
+        if (nowDone) state.completedSections[secId] = true;
+        else delete state.completedSections[secId];
+
+        saveState();
+
+        // Update section card, header pill, button, and TOC link in-place (preserves scroll position!)
+        const card = document.getElementById(secId);
+        if (card) card.classList.toggle("is-completed", nowDone);
+
+        const pill = main.querySelector(`[data-sec-pill="${secId}"]`);
+        if (pill) pill.hidden = !nowDone;
+
+        btn.classList.toggle("btn-completed", nowDone);
+        btn.classList.toggle("btn-primary", !nowDone);
+        btn.setAttribute("aria-pressed", nowDone ? "true" : "false");
+        btn.textContent = nowDone ? "✓ Completed (Undo)" : "✓ Mark Section Completed";
+
+        const tocLink = main.querySelector(`[data-toc-sec="${secId}"]`);
+        if (tocLink) {
+          tocLink.classList.toggle("is-completed", nowDone);
+          const numEl = tocLink.querySelector(".toc-num");
+          if (numEl) numEl.textContent = nowDone ? "✓" : tocLink.dataset.tocNum;
+        }
+
+        renderSidebar();
+        applyStressMode(document.getElementById("sidebar-nav"));
+
+        const uStats = getUnitSectionStats(unit.id, state);
+        if (nowDone && uStats.done === uStats.total) {
+          showToast(`🎉 Unit ${unit.num} complete! All ${uStats.total}/${uStats.total} sections finished!`);
+        } else if (nowDone) {
+          showToast(`Section ${secNum} marked completed (${uStats.done}/${uStats.total} in Unit ${unit.num})`);
+        } else {
+          showToast(`Section ${secNum} marked not completed`);
+        }
+      });
     });
   }
 
@@ -1458,6 +1698,18 @@
     return `${String(Math.floor(sec / 60)).padStart(2, "0")}:${String(sec % 60).padStart(2, "0")}`;
   }
 
+  function formatVocabGrammar(str) {
+    if (!str) return "";
+    const idx = str.indexOf(" · ");
+    const pos = idx >= 0 ? str.slice(0, idx) : str;
+    const notes = idx >= 0 ? str.slice(idx + 3) : "";
+    let cls = "gram-other";
+    if (/^nouns?\b/i.test(pos)) cls = "gram-noun";
+    else if (/^(verbs?|motion verb|impers\. verb)/i.test(pos)) cls = "gram-verb";
+    else if (/^(adj\.|past |pres\. )/i.test(pos)) cls = "gram-adj";
+    return `<div class="vocab-gram"><span class="gram-pos ${cls}">${pos}</span>${notes ? `<span class="gram-forms">${notes}</span>` : ""}</div>`;
+  }
+
   function renderVocabSection(unit) {
     const box = document.getElementById("vocab-body");
     const apfx = `u${String(unit.num).padStart(2, "0")}`;
@@ -1467,13 +1719,14 @@
         <h3 style="margin-top:18px; margin-bottom:8px;">${grp.title}</h3>
         <div class="table-wrap">
           <table class="mobile-stack-table">
-            <thead><tr><th>Russian</th><th>English</th><th>Collocation / Usage</th><th style="width:74px;">Audio</th></tr></thead>
+            <thead><tr><th>Russian</th><th>Grammar &amp; Forms</th><th>English</th><th>Collocation / Usage</th><th style="width:68px;">Audio</th></tr></thead>
             <tbody>
               ${grp.items.map((it) => {
                 const aid = `${apfx}_vocab_${String(idx++).padStart(2, "0")}`;
                 return `
                   <tr>
                     <td data-label="Russian"><strong>${it.ru}</strong></td>
+                    <td data-label="Grammar">${formatVocabGrammar(it.grammar)}</td>
                     <td data-label="English">${it.en}</td>
                     <td data-label="Usage" style="color:var(--ink-muted);">${it.extra}</td>
                     <td data-label="Audio"><button class="speak-btn" data-speak="${escapeHtml(it.ru)}" data-audio-id="${aid}">🔊</button></td>
@@ -1498,10 +1751,10 @@
             <div class="fc-category">${card.group}${isMastered ? " · ✓ Mastered" : ""}</div>
             ${fcFlipped
               ? `<div class="fc-main">${card.en}</div>
-                 <div class="fc-extra"><strong>${card.ru}</strong><br>${card.extra}</div>
+                 <div class="fc-extra"><strong>${card.ru}</strong>${card.grammar ? `<div class="fc-grammar">${formatVocabGrammar(card.grammar)}</div>` : "<br>"}${card.extra}</div>
                  <div class="fc-hint">Click card to flip back</div>`
               : `<div class="fc-main">${card.ru}</div>
-                 <div class="fc-hint">Click card to reveal meaning &amp; usage</div>`}
+                 <div class="fc-hint">Click card to reveal meaning, grammar &amp; usage</div>`}
           </div>
           <div class="fc-controls">
             <button class="btn btn-secondary btn-sm" id="fc-prev">← Prev</button>
@@ -1762,7 +2015,13 @@
     const filteredVocab = allVocab.filter((v) => {
       if (uFilter !== "ALL" && String(v.unitNum) !== uFilter) return false;
       if (!qRaw) return true;
-      return normalizeRussian(v.ru).includes(q) || v.en.toLowerCase().includes(qRaw) || v.extra.toLowerCase().includes(qRaw);
+      return (
+        normalizeRussian(v.ru).includes(q) ||
+        v.en.toLowerCase().includes(qRaw) ||
+        v.extra.toLowerCase().includes(qRaw) ||
+        normalizeRussian(v.grammar || "").includes(q) ||
+        (v.grammar || "").toLowerCase().includes(qRaw)
+      );
     });
     const filteredSlang = allSlang.filter((s) => {
       if (uFilter !== "ALL" && String(s.unitNum) !== uFilter) return false;
@@ -1788,15 +2047,16 @@
             ${DATA.units.map((u) => `<option value="${u.num}" ${uFilter === String(u.num) ? "selected" : ""}>Unit ${u.num}</option>`).join("")}
           </select>
         </div>
-        <input id="gl-search" class="search-bar" type="text" value="${escapeHtml(state.glossaryQuery)}" placeholder="Search Russian or English (e.g. душнила, aspect, metro, work)...">
+        <input id="gl-search" class="search-bar" type="text" value="${escapeHtml(state.glossaryQuery)}" placeholder="Search Russian, English, or grammar (e.g. душнила, indecl, 3rd decl, fleeting, verb)...">
 
         ${state.glossaryTab === "vocab"
           ? `<div class="table-wrap"><table class="mobile-stack-table">
-              <thead><tr><th>Russian</th><th>English</th><th>Usage / Case</th><th>Unit</th><th style="width:68px;">Audio</th></tr></thead>
+              <thead><tr><th>Russian</th><th>Grammar &amp; Forms</th><th>English</th><th>Usage / Case</th><th>Unit</th><th style="width:64px;">Audio</th></tr></thead>
               <tbody>
                 ${filteredVocab.map((v) => `
                   <tr>
                     <td data-label="Russian"><strong>${v.ru}</strong></td>
+                    <td data-label="Grammar">${formatVocabGrammar(v.grammar)}</td>
                     <td data-label="English">${v.en}</td>
                     <td data-label="Usage" style="color:var(--ink-muted);">${v.extra}</td>
                     <td data-label="Unit"><span class="nav-badge">U${v.unitNum}</span></td>
@@ -2028,6 +2288,8 @@
 
   function bindSpeakButtons(root) {
     root.querySelectorAll("[data-speak]").forEach((btn) => {
+      if (btn.dataset.speakBound === "1") return;
+      btn.dataset.speakBound = "1";
       btn.addEventListener("click", (e) => {
         e.stopPropagation();
         stopAudio();
@@ -2036,15 +2298,34 @@
     });
   }
 
-  function switchView(viewId) {
+  function switchView(viewId, scrollTargetId = null) {
     stopAudio();
     clearInterval(timerInterval);
     timerInterval = null;
     fcIndex = 0;
     fcFlipped = false;
     state.view = viewId;
+    if (viewId && viewId.startsWith("unit-")) {
+      expandedUnits.add(viewId);
+      const uObj = getUnitById(viewId);
+      if (uObj) {
+        const modIdx = COURSE_MODULES.indexOf(uObj.module);
+        if (modIdx >= 0) expandedGroups.add(`mod-${modIdx}`);
+      }
+    } else if (viewId === "home" || viewId === "diagnostic") {
+      expandedGroups.add("front");
+    } else if (viewId === "grammar-ref" || viewId === "glossary" || viewId === "mock-exam") {
+      expandedGroups.add("back");
+    }
     saveState();
     renderAll();
+    if (scrollTargetId) {
+      const targetEl = document.getElementById(scrollTargetId);
+      if (targetEl && typeof targetEl.scrollIntoView === "function") {
+        targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
+        return;
+      }
+    }
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
@@ -2145,7 +2426,7 @@
       setSidebarOpen(false);
       const s = summarizeProgress(state);
       if (syncSummaryEl) {
-        syncSummaryEl.textContent = `Saved on this device: ${s.drillsDone}/${s.drillsTotal} drills · ${s.mastered} mastered cards · ${s.drafts} drafts${s.exams ? ` · ${s.exams} exam Qs` : ""}`;
+        syncSummaryEl.textContent = `Saved on this device: ${s.sectionsDone}/${s.sectionsTotal} sections · ${s.drillsDone} drills · ${s.mastered} mastered cards · ${s.drafts} drafts${s.exams ? ` · ${s.exams} exam Qs` : ""}`;
       }
       if (syncExportWrap) syncExportWrap.hidden = true;
       setSyncStatus("");
@@ -2218,11 +2499,11 @@
 
       if (mode === "replace") {
         const cur = summarizeProgress(state);
-        const hasLocal = cur.drillsDone > 0 || cur.mastered > 0 || cur.drafts > 0 || cur.exams > 0;
+        const hasLocal = cur.sectionsDone > 0 || cur.drillsDone > 0 || cur.mastered > 0 || cur.drafts > 0 || cur.exams > 0;
         if (hasLocal && !confirm("Replace all progress on this device with the imported backup?")) {
           return;
         }
-        state = { ...defaultState, ...imported };
+        state = { ...createFreshDefaultState(), ...imported };
       } else {
         state = mergeStates(state, imported);
       }
@@ -2232,10 +2513,10 @@
       renderAll();
       const s = summarizeProgress(state);
       if (syncSummaryEl) {
-        syncSummaryEl.textContent = `Saved on this device: ${s.drillsDone}/${s.drillsTotal} drills · ${s.mastered} mastered cards · ${s.drafts} drafts${s.exams ? ` · ${s.exams} exam Qs` : ""}`;
+        syncSummaryEl.textContent = `Saved on this device: ${s.sectionsDone}/${s.sectionsTotal} sections · ${s.drillsDone} drills · ${s.mastered} mastered cards · ${s.drafts} drafts${s.exams ? ` · ${s.exams} exam Qs` : ""}`;
       }
       if (syncImportIn) syncImportIn.value = "";
-      setSyncStatus(`Progress ${mode === "replace" ? "restored" : "merged"}! (${s.drillsDone}/${s.drillsTotal} drills · ${s.mastered} cards)`, "is-ok");
+      setSyncStatus(`Progress ${mode === "replace" ? "restored" : "merged"}! (${s.sectionsDone}/${s.sectionsTotal} sections · ${s.drillsDone} drills · ${s.mastered} cards)`, "is-ok");
       showToast(mode === "replace" ? "Progress restored!" : "Progress merged!");
     } catch (err) {
       setSyncStatus(err.message || "Invalid backup code.", "is-err");
@@ -2271,9 +2552,9 @@
   });
 
   document.getElementById("reset-progress-btn").addEventListener("click", () => {
-    if (!confirm("Reset all saved quiz answers, drafts, and checklist progress?")) return;
+    if (!confirm("Reset all saved section progress, quiz answers, drafts, and checklists?")) return;
     localStorage.removeItem(STORAGE_KEY);
-    state = { ...defaultState };
+    state = createFreshDefaultState();
     populateVoiceSelector();
     renderAll();
     showToast("All saved progress reset.");
